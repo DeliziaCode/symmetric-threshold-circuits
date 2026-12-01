@@ -1,0 +1,5 @@
+{"n": 5, "claim": "s_sym(parity-ISO_5) = 15; this is the upper bound (Proposition small cases (b))",
+ "gates": [
+  {"orbit": "vertex v, 5 gates", "form": "m - 4*d(v) >= 4", "top_weight": 4},
+  {"orbit": "pair {u,v}, 10 gates", "form": "4*(d(u)+d(v)) - 5*x_uv - m >= 2", "top_weight": -2}],
+ "output": "L >= -16", "d": "degree", "m": "edge count", "x_uv": "1 if uv is an edge else 0"}

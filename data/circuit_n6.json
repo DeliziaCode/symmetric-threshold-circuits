@@ -1,0 +1,7 @@
+{"n": 6, "claim": "s_sym(parity-ISO_6) = 31; this is the upper bound (Proposition small cases (c))",
+ "pair_gate": {"count": 15, "coeffs_a_b_c": [8000229000004, 37999955999999, 999840000006], "threshold": 9999909000016, "top_weight": 12,
+   "meaning": "a = edges between {u,v} and the other four vertices, b = [uv an edge], c = edges among the other four"},
+ "bisection_gate": {"count": 10, "coeffs_x_y": [2999999, 1000003], "threshold": 4000012, "top_weight": -16,
+   "meaning": "A,A' a partition into 3+3 vertices, x = edges between A and A', y = m - x"},
+ "vertex_gate": {"count": 6, "form": "m - 10^6 * d(v) >= 2", "top_weight": 10},
+ "output_threshold": 29}

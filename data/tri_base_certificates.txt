@@ -1,0 +1,38 @@
+# Exact fooling certificates for parity-of-triangles (TRI_p), p = 4..10 (Theorem `thm:E3` of the paper, step 1).
+# Format: a line 'CERT p c m' starts a certificate (p vertices, level c = p-4, slice = graphs with m edges),
+# followed by lines 'graph6 weight' (weight a rational p/q).
+# A certificate is valid when: every graph has p vertices and m edges; weight > 0 exactly on graphs with an odd number of
+# triangles; the weights sum to 0; and for every profile type t on c vertices, sum_G weight(G) * (number of c-subsets U of G
+# whose profile is t) = 0. The profile of U is the graph G[U] with each vertex labelled by its degree in G, up to isomorphism.
+CERT 4 0 3
+CU -1
+CT 1
+CERT 5 1 4
+DQo -1
+DQg 1
+CERT 6 2 5
+ECR_ -1/2
+ECQo 1/2
+ECX_ -1/2
+ECYO 1/2
+CERT 7 3 8
+FCpb_ -1/2
+FCpdG 1/2
+FCXe_ 1/2
+FCdeG -1/2
+CERT 8 4 9
+G?qabG 1/2
+G?qaag -1/2
+GCQRF? 1/2
+GCQREO -1/2
+CERT 9 5 10
+H?bB@_s -1/2
+H?bB@aI 1/2
+H?aJAb_ 1/2
+H?aJAaa -1/2
+CERT 10 6 15
+I?bFB_wF? -3/20
+I?`cmPoM? 3/4
+I?`amQoM? -3/4
+ICOf@pSb? -1/10
+ICOedPKL? 1/4

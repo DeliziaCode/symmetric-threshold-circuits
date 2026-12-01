@@ -1,0 +1,46 @@
+# GAP 4.16.1: closed subgroup classes of S_6 of index <= 41 (script, then its output). verify.py does not re-derive this list.
+# --- script ---
+G := SymmetricGroup(6);
+pairs := Combinations([1..6],2);
+cls := ConjugacyClassesSubgroups(G);
+for c in cls do
+  H := Representative(c);
+  idx := Index(G,H);
+  if idx <= 41 then
+    orbs := Orbits(H, pairs, OnSets);
+    K := G;
+    for o in orbs do K := Intersection(K, Stabilizer(G, Set(o), OnSetsSets)); od;
+    if Size(K) = Size(H) then
+      Print("CLOSED ", idx, " ", Size(H), " ", List(orbs, o->Set(o)), "\n");
+    fi;
+  fi;
+od;
+Print("NCLASSES ", Length(cls), "\n");
+QUIT;
+# --- output ---
+CLOSED 30 24 [ [ [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 2, 3 ], [ 2, 4 ], [ 3, 4 ] ],
+  [ [ 1, 5 ], [ 2, 5 ], [ 3, 5 ], [ 4, 5 ] ], 
+  [ [ 1, 6 ], [ 2, 6 ], [ 3, 6 ], [ 4, 6 ] ], [ [ 5, 6 ] ] ]
+CLOSED 20 36 
+[ [ [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 2, 5 ], [ 2, 6 ], [ 3, 5 ], [ 3, 6 ], 
+      [ 4, 5 ], [ 4, 6 ] ], [ [ 1, 5 ], [ 1, 6 ], [ 5, 6 ] ], 
+  [ [ 2, 3 ], [ 2, 4 ], [ 3, 4 ] ] ]
+CLOSED 15 48 [ [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ] ], 
+  [ [ 1, 3 ], [ 1, 4 ], [ 1, 5 ], [ 1, 6 ], [ 2, 3 ], [ 2, 4 ], [ 2, 5 ], 
+      [ 2, 6 ], [ 3, 5 ], [ 3, 6 ], [ 4, 5 ], [ 4, 6 ] ] ]
+CLOSED 15 48 [ [ [ 1, 2 ], [ 1, 5 ], [ 1, 6 ], [ 2, 5 ], [ 2, 6 ], [ 5, 6 ] ],
+  [ [ 1, 3 ], [ 1, 4 ], [ 2, 3 ], [ 2, 4 ], [ 3, 5 ], [ 3, 6 ], [ 4, 5 ], 
+      [ 4, 6 ] ], [ [ 3, 4 ] ] ]
+CLOSED 10 72 
+[ [ [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 2, 5 ], [ 2, 6 ], [ 3, 5 ], [ 3, 6 ], 
+      [ 4, 5 ], [ 4, 6 ] ], 
+  [ [ 1, 5 ], [ 1, 6 ], [ 2, 3 ], [ 2, 4 ], [ 3, 4 ], [ 5, 6 ] ] ]
+CLOSED 6 120 
+[ [ [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 1, 6 ], [ 2, 3 ], [ 2, 4 ], [ 2, 6 ], 
+      [ 3, 4 ], [ 3, 6 ], [ 4, 6 ] ], 
+  [ [ 1, 5 ], [ 2, 5 ], [ 3, 5 ], [ 4, 5 ], [ 5, 6 ] ] ]
+CLOSED 1 720 
+[ [ [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 1, 5 ], [ 1, 6 ], [ 2, 3 ], [ 2, 4 ], 
+      [ 2, 5 ], [ 2, 6 ], [ 3, 4 ], [ 3, 5 ], [ 3, 6 ], [ 4, 5 ], [ 4, 6 ], 
+      [ 5, 6 ] ] ]
+NCLASSES 56

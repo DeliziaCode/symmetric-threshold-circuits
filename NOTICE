@@ -1,0 +1,5 @@
+symmetric-threshold-circuits
+Copyright 2026 Timothy Werby
+
+This product includes Lean files adapted from tseppelt/lax-symmetric-depth-reduction
+(commit 54683d1), licensed under the Apache License, Version 2.0; see lean/LICENSE-Lax-Apache-2.0.
