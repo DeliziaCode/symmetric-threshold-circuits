@@ -1,5 +1,7 @@
 # Symmetric threshold circuits for graph parities: Lean development and exact-arithmetic checks
 
+**In short.** A symmetric circuit is one that treats every vertex of a graph alike: renaming the vertices only reshuffles its gates. This repository machine-checks that every such depth-two threshold circuit deciding whether a graph on n vertices has an odd number of isolated vertices needs at least C(n, ⌊n/2⌋) gates (about 2^n/√n) for every n ≥ 10, a bound that is within a factor of about √n of the best construction; the proof is in Lean 4 with Mathlib, and the computer-assisted steps come with exact certificates and a verifier. Archived with DOI [10.5281/zenodo.24712198](https://doi.org/10.5281/zenodo.24712198).
+
 Formal and computational companion to the paper "Exponential lower bounds for vertex-symmetric
 depth-two threshold circuits computing graph parities" by Timothy Werby (in preparation). The paper
 studies S_n-symmetric weighted THR-of-THR circuits for the parities of the number of isolated

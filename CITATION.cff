@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "symmetric-threshold-circuits: Lean 4 proofs, certificates and a verifier for lower bounds on vertex-symmetric depth-two threshold circuits computing graph parities"
+authors:
+  - family-names: Werby
+    given-names: Timothy
+version: "1.0"
+doi: "10.5281/zenodo.24712198"
+date-released: "2026-12-01"
+license: Apache-2.0
+repository-code: "https://github.com/DeliziaCode/symmetric-threshold-circuits"
+keywords:
+  - symmetric circuits
+  - threshold circuits
+  - circuit lower bounds
+  - Lean 4
+  - formal verification
