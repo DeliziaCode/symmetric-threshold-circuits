@@ -1,0 +1,8 @@
+{
+  "title": "symmetric-threshold-circuits: Lean 4 proofs, certificates and a verifier for lower bounds on vertex-symmetric depth-two threshold circuits computing graph parities",
+  "upload_type": "software",
+  "creators": [{"name": "Werby, Timothy"}],
+  "description": "Formal and computational companion to the paper \"Exponential lower bounds for vertex-symmetric depth-two threshold circuits computing graph parities\" (in preparation). Contains a Lean 4 development of the main lower bound for the parity of the number of isolated vertices (every n >= 10), exact certificates for the computer-assisted steps, and a verifier (python3 verify.py). Includes Lean files adapted from tseppelt/lax-symmetric-depth-reduction (Apache-2.0).",
+  "license": "Apache-2.0",
+  "keywords": ["symmetric circuits", "threshold circuits", "circuit lower bounds", "Lean 4", "graph properties"]
+}
