@@ -117,6 +117,11 @@ What is not re-derived by `verify.py` (each is stated in the item's output line)
 - A mutation test (changing one weight in a fooling vector, one node vertex, one dichotomy threshold, one root
   vertex, deleting a node or a dichotomy line) makes the corresponding items print FAIL.
 
+## 3. Fingerprints (`FINGERPRINTS.md`, `fingerprints/`)
+
+Dated SHA-256 codes of later, unpublished work, anchored with OpenTimestamps. They show when that work existed and nothing else;
+the two parts above don't depend on them.
+
 Not included in this folder:
 
 - The fooling pairs for the ⊕ISO least-support bound (Theorem `thm:K2a`) are not stored as data; they
