@@ -4,9 +4,9 @@ title: "symmetric-threshold-circuits: Lean 4 proofs, certificates and a verifier
 authors:
   - family-names: Werby
     given-names: Timothy
-version: "1.0"
-doi: "10.5281/zenodo.24712198"
-date-released: "2026-12-01"
+version: "1.1"
+doi: "10.5281/zenodo.24712197"
+date-released: "2026-12-11"
 license: Apache-2.0
 repository-code: "https://github.com/DeliziaCode/symmetric-threshold-circuits"
 keywords:

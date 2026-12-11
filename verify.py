@@ -4,7 +4,7 @@
 Python standard library only (fractions, itertools, json). Run:  python3 verify.py
 
 Items checked (each prints PASS or FAIL; exit code 1 if any fails):
-  1. TRI base certificates, p = 4..10 (data/tri_base_certificates.txt): the exact fooling
+  1. TRI base certificates, p = 4..12 (data/tri_base_certificates.txt): the exact fooling
      certificates at level p-4 behind the least-support bound for parity of triangles.
   2. COMP fooling pair, n = 7, 8, 10, 11 (built here from the closed formula of the
      proof of the least-support theorem for components): level n-4 is fooled, level n-3 is not.
@@ -12,7 +12,7 @@ Items checked (each prints PASS or FAIL; exit code 1 if any fails):
      checked on all 2^10 labelled graphs (data/circuit_n5.json).
   4. The 31-gate symmetric circuit for the same function on 6 vertices, checked on all
      2^15 labelled graphs, with exact integer weights (data/circuit_n6.json).
-Not included: the lower-bound certificates of the n = 5 and n = 6 exact values (see README).
+Further items (unless --quick skips them): the lower-bound certificates of the n = 5 and n = 6 exact values (see README).
 """
 import itertools
 import json

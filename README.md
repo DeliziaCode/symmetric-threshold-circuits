@@ -1,6 +1,6 @@
 # Symmetric threshold circuits for graph parities: Lean development and exact-arithmetic checks
 
-**In short.** A symmetric circuit is one that treats every vertex of a graph alike: renaming the vertices only reshuffles its gates. This repository machine-checks that every such depth-two threshold circuit deciding whether a graph on n vertices has an odd number of isolated vertices needs at least C(n, ⌊n/2⌋) gates (about 2^n/√n) for every n ≥ 10, a bound that is within a factor of about √n of the best construction; the proof is in Lean 4 with Mathlib, and the computer-assisted steps come with exact certificates and a verifier. Archived with DOI [10.5281/zenodo.24712198](https://doi.org/10.5281/zenodo.24712198).
+**In short.** A symmetric circuit is one that treats every vertex of a graph alike: renaming the vertices only reshuffles its gates. This repository machine-checks that every such depth-two threshold circuit deciding whether a graph on n vertices has an odd number of isolated vertices needs at least C(n, ⌊n/2⌋) gates (about 2^n/√n) for every n ≥ 10, a bound that is within a factor of about √n of the best construction; the proof is in Lean 4 with Mathlib, and the computer-assisted steps come with exact certificates and a verifier. Archived on Zenodo; the DOI [10.5281/zenodo.24712197](https://doi.org/10.5281/zenodo.24712197) always points to the latest version, and version 1.0 is [10.5281/zenodo.24712198](https://doi.org/10.5281/zenodo.24712198).
 
 Formal and computational companion to the paper "Exponential lower bounds for vertex-symmetric
 depth-two threshold circuits computing graph parities" by Timothy Werby (in preparation). The paper
@@ -34,13 +34,14 @@ Dixon-Mortimer files.
 
 ## 2. Certificates and verifier (`data/`, `verify.py`)
 
-`python3 verify.py` (Python 3.9 or later, standard library only; about 20 seconds on a laptop) re-checks in exact
+`python3 verify.py` (Python 3.9 or later, standard library only; measured at about 70 seconds on a 16-core Linux server for version 1.1, against about 20 seconds on a laptop for version 1.0, because of the p = 11 and p = 12 certificates) re-checks in exact
 rational or integer arithmetic and prints PASS or FAIL per item. `python3 verify.py --quick` skips the n = 6
-lower-bound items (about 2 seconds). Exit code 1 if any item fails.
+lower-bound items (about 66 seconds on the same server, since the triangle certificates dominate). Exit code 1 if any item fails.
 
 | Item | Supports | Data |
 |---|---|---|
 | ⊕TRI base fooling certificates, p = 4..10 (level p-4) | Theorem on triangle parity (E3), step 1 | `data/tri_base_certificates.txt` |
+| ⊕TRI base fooling certificates, p = 11 (slice m = 22, 93 graphs) and p = 12 (slice m = 24, 552 graphs), all 4-regular, level p-4; added in version 1.1 | Theorem on triangle parity (E3), step 1b, in the full draft of the paper (see below) | `data/tri_base_certificates.txt` |
 | ⊕COMP fooling pair built from the closed formula, n = 7, 8, 10, 11 (level n-4 fooled, level n-3 not) | Theorem `thm:C` (components), lower bound n-3 | formula in `verify.py` |
 | 15-gate symmetric circuit for ⊕ISO_5 on all 1,024 labelled graphs | Proposition "small cases" (b), upper bound | `data/circuit_n5.json` |
 | 31-gate symmetric circuit for ⊕ISO_6 on all 32,768 labelled graphs, exact integer weights | Proposition "small cases" (c), upper bound | `data/circuit_n6.json` |
@@ -117,17 +118,22 @@ What is not re-derived by `verify.py` (each is stated in the item's output line)
 - A mutation test (changing one weight in a fooling vector, one node vertex, one dichotomy threshold, one root
   vertex, deleting a node or a dichotomy line) makes the corresponding items print FAIL.
 
-## 3. Fingerprints (`FINGERPRINTS.md`, `fingerprints/`)
-
-Dated SHA-256 codes of later, unpublished work, anchored with OpenTimestamps. They show when that work existed and nothing else;
-the two parts above don't depend on them.
-
 Not included in this folder:
 
 - The fooling pairs for the ⊕ISO least-support bound (Theorem `thm:K2a`) are not stored as data; they
   are proved in Lean (`lean/SymmetricThresholdCircuits/Cube.lean`, `lean/SymmetricThresholdCircuits/IsolatedVertexParityBound.lean`).
-- The ⊕TRI base certificate for p = 12 (an extra computation) is left out because the paper
-  does not use it.
+- Triangle certificates for p >= 13 are not included.
+
+### Version 1.1: the p = 11 and p = 12 triangle certificates
+
+Version 1.0 held the certificates for p = 4..10 only, and this file said the one for p = 12 was not used. That line was wrong for the full draft of the paper (the long version), whose Theorem on triangle parity (step 1b) uses the p = 11 and p = 12 certificates to give c*(⊕TRI_p) >= p - 3 for 4 <= p <= 12 and, by composing copies, the bound c_T(n) = 9⌊n/12⌋ + max(0, (n mod 12) - 3) with rate 3/4. Version 1.1 adds both certificates to `data/tri_base_certificates.txt` in the same format, so `verify.py` re-checks them with the same code. The short release version of the paper (being prepared for posting) does not use them: it uses only the certificates for p <= 10. The statements about the long version quoted here are not machine-checked in this repository; only the certificates themselves are re-checked, by `verify.py`.
+
+Each added certificate is a signed measure on isomorphism classes of graphs with p vertices and exactly 2p edges (4-regular graphs), positive on graphs with an odd number of triangles and negative on the others (every listed weight is nonzero), with total weight 0 and vanishing profile sums at level p - 4. They were found by linear programming and solved again by an exact rational solver; the weights are exact rationals (the p = 12 certificate takes about 110 kB because of their size).
+
+## 3. Fingerprints (`FINGERPRINTS.md`, `fingerprints/`)
+
+Dated SHA-256 codes of later, unpublished work, anchored with OpenTimestamps. They show when that work existed and nothing else;
+the two parts above don't depend on them.
 
 ## Licence notes
 
