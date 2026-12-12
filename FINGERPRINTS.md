@@ -8,3 +8,4 @@ later release can be matched to the date on which it existed. Each code is also 
 |---|---|
 | 2026-12-03 | `fcfd9b7f4936b09cb34a3c8cd577f92db07bc5a9c327a8fe45d95cfca3976606` |
 | 2026-12-07 | `755d55cf12e2df0ca4a84b7570c38438c6f78e4e41d03e7c855a1c6f2132b7a5` |
+| 2026-12-12 | `bd71999106613e7b53f76154971aad5c8572ac937086db37d547641e46813abd` |
