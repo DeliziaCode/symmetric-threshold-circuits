@@ -1,0 +1,101 @@
+
+INFO	n=8 maxindex=218 method=both GAP 4.16.1
+INFO	classes: S_8 has 296 conjugacy classes of subgroups
+ALL	210	192	0	0
+ALL	210	192	0	0
+ALL	210	192	0	0
+ALL	210	192	0	0
+ALL	210	192	1	-1
+TYPE	classes	8	210	192	4,4	2,4,6,16	(2,7,4) (5,6) (2,7) (1,6)(2,4)(3,5)(7,8)
+ALL	168	240	0	-1
+ALL	168	240	1	-1
+TYPE	classes	8	168	240	1,2,5	1,2,5,10,10	(2,7,4,3) (2,7,5) (6,8) (2,7)
+ALL	140	288	0	-1
+ALL	140	288	0	-1
+ALL	140	288	0	0
+ALL	120	336	0	0
+ALL	112	360	0	-1
+ALL	112	360	0	-1
+ALL	112	360	0	-1
+ALL	112	360	0	-1
+ALL	105	384	1	1
+TYPE	classes	8	105	384	8	4,24	(1,8,3,4) (1,8,5,6)(2,7,3,4)
+ALL	70	576	0	0
+ALL	70	576	1	-1
+TYPE	classes	8	70	576	4,4	6,6,16	(1,5,2)(3,4,8,6) (1,5,7,2)(3,4,8,6) (2,7)(3,4)
+ALL	70	576	0	0
+ALL	56	720	0	-1
+ALL	56	720	0	-1
+ALL	56	720	1	-1
+TYPE	classes	8	56	720	1,1,6	1,6,6,15	(5,7,8) (2,7,3) (1,7)
+ALL	56	720	1	-1
+TYPE	classes	8	56	720	3,5	3,10,15	(3,4)(5,6,8) (1,8,5)(2,6)(3,4,7)
+ALL	35	1152	1	1
+TYPE	classes	8	35	1152	8	12,16	(1,2)(3,5,4,6,7,8) (2,7)
+ALL	30	1344	0	0
+ALL	28	1440	1	-1
+TYPE	classes	8	28	1440	2,6	1,12,15	(2,7)(5,6,8) (1,8)(3,4)(6,7)
+ALL	16	2520	0	-1
+ALL	8	5040	1	-1
+TYPE	classes	8	8	5040	1,7	7,21	(1,8,5,6,7,3,4) (3,7)
+ALL	2	20160	0	0
+ALL	1	40320	1	1
+TYPE	classes	8	1	40320	8	28	(1,8,5,6,7,3,4) (2,7)
+INFO	classes: 30 classes of index <= 218
+INFO	maximal: expanded subgroup of index 1, classes so far 8
+INFO	maximal: expanded subgroup of index 2, classes so far 13
+INFO	maximal: expanded subgroup of index 56, classes so far 16
+INFO	maximal: expanded subgroup of index 28, classes so far 19
+INFO	maximal: expanded subgroup of index 8, classes so far 19
+INFO	maximal: expanded subgroup of index 105, classes so far 22
+INFO	maximal: expanded subgroup of index 35, classes so far 24
+INFO	maximal: expanded subgroup of index 56, classes so far 25
+INFO	maximal: expanded subgroup of index 16, classes so far 25
+INFO	maximal: expanded subgroup of index 70, classes so far 28
+INFO	maximal: expanded subgroup of index 30, classes so far 28
+INFO	maximal: expanded subgroup of index 56, classes so far 28
+INFO	maximal: expanded subgroup of index 56, classes so far 28
+INFO	maximal: expanded subgroup of index 70, classes so far 30
+INFO	maximal: expanded subgroup of index 70, classes so far 30
+INFO	maximal: 30 classes of index <= 218 (15 subgroups expanded)
+ALL	1	40320	1	1
+TYPE	maximal	8	1	40320	8	28	(1,2,3,4,5,6,7,8) (1,2)
+ALL	2	20160	0	0
+ALL	56	720	1	-1
+TYPE	maximal	8	56	720	3,5	3,10,15	(1,2,3,4,5) (6,7,8) (6,7) (1,2)
+ALL	28	1440	1	-1
+TYPE	maximal	8	28	1440	2,6	1,12,15	(1,2,3,4,5,6) (7,8) (1,2)
+ALL	8	5040	1	-1
+TYPE	maximal	8	8	5040	1,7	7,21	(1,2,3,4,5,6,7) (1,2)
+ALL	105	384	1	1
+TYPE	maximal	8	105	384	8	4,24	(1,2)(3,7,5)(4,8,6) (1,7,3,5)(2,8,4,6)
+ALL	35	1152	1	1
+TYPE	maximal	8	35	1152	8	12,16	(2,3)(6,8,7) (1,7,2,8)(3,5,4,6)
+ALL	120	336	0	0
+ALL	112	360	0	-1
+ALL	56	720	0	-1
+ALL	16	2520	0	-1
+ALL	70	576	0	0
+ALL	30	1344	0	0
+ALL	112	360	0	-1
+ALL	168	240	1	-1
+TYPE	maximal	8	168	240	1,2,5	1,2,5,10,10	(1,2,3,4,5) (7,8) (1,2)
+ALL	112	360	0	-1
+ALL	56	720	1	-1
+TYPE	maximal	8	56	720	1,1,6	1,6,6,15	(1,2,3,4,5,6) (1,2)
+ALL	56	720	0	-1
+ALL	168	240	0	-1
+ALL	210	192	0	0
+ALL	210	192	0	0
+ALL	210	192	0	0
+ALL	70	576	1	-1
+TYPE	maximal	8	70	576	4,4	6,6,16	(3,4)(6,7,8) (1,4,2)(5,7,6,8)
+ALL	70	576	0	0
+ALL	112	360	0	-1
+ALL	140	288	0	0
+ALL	140	288	0	-1
+ALL	210	192	0	0
+ALL	140	288	0	-1
+ALL	210	192	1	-1
+TYPE	maximal	8	210	192	4,4	2,4,6,16	(1,4,2)(7,8) (5,8)(6,7) (3,4)
+INFO	done

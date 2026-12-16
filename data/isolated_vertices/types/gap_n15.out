@@ -1,0 +1,120 @@
+
+INFO	n=15 maxindex=17874 method=maximal GAP 4.16.1
+INFO	maximal: expanded subgroup of index 1, classes so far 9
+INFO	maximal: expanded subgroup of index 2, classes so far 16
+INFO	maximal: expanded subgroup of index 6435, classes so far 18
+INFO	maximal: expanded subgroup of index 5005, classes so far 20
+INFO	maximal: expanded subgroup of index 3003, classes so far 23
+INFO	maximal: expanded subgroup of index 1365, classes so far 27
+INFO	maximal: expanded subgroup of index 455, classes so far 30
+INFO	maximal: expanded subgroup of index 105, classes so far 33
+INFO	maximal: expanded subgroup of index 15, classes so far 33
+INFO	maximal: expanded subgroup of index 6006, classes so far 34
+INFO	maximal: expanded subgroup of index 2730, classes so far 37
+INFO	maximal: expanded subgroup of index 910, classes so far 39
+INFO	maximal: expanded subgroup of index 210, classes so far 41
+INFO	maximal: expanded subgroup of index 30, classes so far 41
+INFO	maximal: expanded subgroup of index 6006, classes so far 41
+INFO	maximal: expanded subgroup of index 6006, classes so far 41
+INFO	maximal: expanded subgroup of index 2730, classes so far 43
+INFO	maximal: expanded subgroup of index 4095, classes so far 47
+INFO	maximal: expanded subgroup of index 5460, classes so far 49
+INFO	maximal: expanded subgroup of index 2730, classes so far 49
+INFO	maximal: expanded subgroup of index 910, classes so far 50
+INFO	maximal: expanded subgroup of index 1365, classes so far 51
+INFO	maximal: expanded subgroup of index 910, classes so far 51
+INFO	maximal: expanded subgroup of index 210, classes so far 51
+INFO	maximal: expanded subgroup of index 210, classes so far 52
+INFO	maximal: expanded subgroup of index 8190, classes so far 54
+INFO	maximal: expanded subgroup of index 8190, classes so far 56
+INFO	maximal: expanded subgroup of index 5460, classes so far 56
+INFO	maximal: expanded subgroup of index 2730, classes so far 57
+INFO	maximal: expanded subgroup of index 1820, classes so far 57
+INFO	maximal: expanded subgroup of index 420, classes so far 57
+INFO	maximal: expanded subgroup of index 8190, classes so far 58
+INFO	maximal: expanded subgroup of index 8190, classes so far 58
+INFO	maximal: expanded subgroup of index 8190, classes so far 59
+INFO	maximal: expanded subgroup of index 8190, classes so far 59
+INFO	maximal: expanded subgroup of index 8190, classes so far 59
+INFO	maximal: expanded subgroup of index 2730, classes so far 59
+INFO	maximal: expanded subgroup of index 2730, classes so far 59
+INFO	maximal: expanded subgroup of index 5460, classes so far 59
+INFO	maximal: 59 classes of index <= 17874 (39 subgroups expanded)
+ALL	1	1307674368000	1	1
+TYPE	maximal	15	1	1307674368000	15	105	(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15) (1,2)
+ALL	2	653837184000	0	0
+ALL	6435	203212800	1	-1
+TYPE	maximal	15	6435	203212800	7,8	21,28,56	(1,2,3,4,5,6,7,8) (9,10,11,12,13,14,15) (9,10) (1,2)
+ALL	5005	261273600	1	-1
+TYPE	maximal	15	5005	261273600	6,9	15,36,54	(1,2,3,4,5,6,7,8,9) (10,11,12,13,14,15) (10,11) (1,2)
+ALL	3003	435456000	1	-1
+TYPE	maximal	15	3003	435456000	5,10	10,45,50	(1,2,3,4,5,6,7,8,9,10) (11,12,13,14,15) (11,12) (1,2)
+ALL	1365	958003200	1	-1
+TYPE	maximal	15	1365	958003200	4,11	6,44,55	(1,2,3,4,5,6,7,8,9,10,11) (12,13,14,15) (12,13) (1,2)
+ALL	455	2874009600	1	-1
+TYPE	maximal	15	455	2874009600	3,12	3,36,66	(1,2,3,4,5,6,7,8,9,10,11,12) (13,14,15) (13,14) (1,2)
+ALL	105	12454041600	1	-1
+TYPE	maximal	15	105	12454041600	2,13	1,26,78	(1,2,3,4,5,6,7,8,9,10,11,12,13) (14,15) (1,2)
+ALL	15	87178291200	1	-1
+TYPE	maximal	15	15	87178291200	1,14	14,91	(1,2,3,4,5,6,7,8,9,10,11,12,13,14) (1,2)
+ALL	12870	101606400	0	-1
+ALL	10010	130636800	0	-1
+ALL	6006	217728000	0	-1
+ALL	2730	479001600	0	-1
+ALL	910	1437004800	0	-1
+ALL	210	6227020800	0	-1
+ALL	30	43589145600	0	-1
+ALL	12870	101606400	0	-1
+ALL	12870	101606400	0	-1
+ALL	10010	130636800	0	-1
+ALL	10010	130636800	0	-1
+ALL	6006	217728000	0	-1
+ALL	6006	217728000	0	-1
+ALL	15015	87091200	1	-1
+TYPE	maximal	15	15015	87091200	1,4,10	4,6,10,40,45	(1,2,3,4,5,6,7,8,9,10) (11,12,13,14) (11,12) (1,2)
+ALL	2730	479001600	0	-1
+ALL	4095	319334400	1	-1
+TYPE	maximal	15	4095	319334400	4,11	2,4,44,55	(1,2,3,4,5,6,7,8,9,10,11) (14,15) (12,15)(13,14) (1,2)
+ALL	5460	239500800	1	-1
+TYPE	maximal	15	5460	239500800	1,3,11	3,3,11,33,55	(1,2,3,4,5,6,7,8,9,10,11) (13,15,14) (14,15) (1,2)
+ALL	2730	479001600	0	-1
+ALL	910	1437004800	0	-1
+ALL	1365	958003200	1	-1
+TYPE	maximal	15	1365	958003200	1,2,12	1,2,12,24,66	(1,2,3,4,5,6,7,8,9,10,11,12) (14,15) (1,2)
+ALL	910	1437004800	0	-1
+ALL	210	6227020800	1	-1
+TYPE	maximal	15	210	6227020800	1,1,13	1,13,13,78	(1,2,3,4,5,6,7,8,9,10,11,12,13) (1,2)
+ALL	210	6227020800	0	-1
+ALL	8190	159667200	1	-1
+TYPE	maximal	15	8190	159667200	2,2,11	1,1,4,22,22,55	(1,2,3,4,5,6,7,8,9,10,11) (14,15) (12,13) (1,2)
+ALL	12012	108864000	0	-1
+ALL	8190	159667200	0	-1
+ALL	10920	119750400	0	-1
+ALL	5460	239500800	0	-1
+ALL	2730	479001600	0	-1
+ALL	1820	718502400	0	-1
+ALL	420	3113510400	0	-1
+ALL	16380	79833600	0	-1
+ALL	8190	159667200	1	-1
+TYPE	maximal	15	8190	159667200	4,11	2,2,2,44,55	(1,2,3,4,5,6,7,8,9,10,11) (12,13)(14,15) (12,15)(13,14) (1,2)
+ALL	10920	119750400	0	-1
+ALL	8190	159667200	0	-1
+ALL	8190	159667200	0	-1
+ALL	8190	159667200	0	-1
+ALL	8190	159667200	0	-1
+ALL	16380	79833600	1	-1
+TYPE	maximal	15	16380	79833600	1,1,2,11	1,1,2,2,11,11,22,55	(1,2,3,4,5,6,7,8,9,10,11) (14,15) (1,2)
+ALL	10920	119750400	0	-1
+ALL	2730	479001600	1	-1
+TYPE	maximal	15	2730	479001600	1,1,1,12	1,1,1,12,12,12,66	(1,2,3,4,5,6,7,8,9,10,11,12) (1,2)
+ALL	2730	479001600	0	-1
+ALL	16380	79833600	0	-1
+ALL	16380	79833600	1	-1
+TYPE	maximal	15	16380	79833600	2,2,11	1,1,2,2,22,22,55	(1,2,3,4,5,6,7,8,9,10,11) (12,13)(14,15) (1,2)
+ALL	16380	79833600	0	-1
+ALL	16380	79833600	0	-1
+ALL	16380	79833600	0	-1
+ALL	5460	239500800	0	-1
+ALL	16380	79833600	0	-1
+ALL	16380	79833600	0	-1
+INFO	done

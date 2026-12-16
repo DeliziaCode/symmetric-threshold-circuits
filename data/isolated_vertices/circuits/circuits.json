@@ -1,0 +1,305 @@
+{
+ "format": "gate family: all W of the given size (when ordered is false and 2*size = n, only the W containing vertex 0); the gate fires iff coef.(inside,between,outside) op thr, with inside/between/outside the numbers of edges inside W, between W and its complement, and inside the complement; edge gate fires iff the number of edges m >= min_edges; the circuit outputs 1 iff const + sum weight*[gate fires] output.op output.thr",
+ "circuits": {
+  "5": {
+   "n": 5,
+   "claimed_gates": 15,
+   "const": 0,
+   "output": {
+    "op": ">=",
+    "thr": -16
+   },
+   "families": [
+    {
+     "name": "vertex",
+     "size": 1,
+     "ordered": true,
+     "coef": [
+      0,
+      -3,
+      1
+     ],
+     "op": ">=",
+     "thr": 4,
+     "weight": 4
+    },
+    {
+     "name": "pair",
+     "size": 2,
+     "ordered": true,
+     "coef": [
+      2,
+      3,
+      -1
+     ],
+     "op": ">=",
+     "thr": 2,
+     "weight": -2
+    }
+   ],
+   "edge_gates": []
+  },
+  "6": {
+   "n": 6,
+   "claimed_gates": 31,
+   "const": 0,
+   "output": {
+    "op": ">=",
+    "thr": 29
+   },
+   "families": [
+    {
+     "name": "pair",
+     "size": 2,
+     "ordered": true,
+     "coef": [
+      7,
+      5,
+      1
+     ],
+     "op": ">=",
+     "thr": 7,
+     "weight": 12
+    },
+    {
+     "name": "bisection",
+     "size": 3,
+     "ordered": false,
+     "coef": [
+      1,
+      2,
+      1
+     ],
+     "op": ">=",
+     "thr": 4,
+     "weight": -16
+    },
+    {
+     "name": "vertex",
+     "size": 1,
+     "ordered": true,
+     "coef": [
+      0,
+      -14,
+      1
+     ],
+     "op": ">=",
+     "thr": 2,
+     "weight": 10
+    }
+   ],
+   "edge_gates": []
+  },
+  "7": {
+   "n": 7,
+   "claimed_gates": 65,
+   "const": -181,
+   "output": {
+    "op": ">",
+    "thr": 0
+   },
+   "families": [
+    {
+     "name": "3-set",
+     "size": 3,
+     "ordered": true,
+     "coef": [
+      8,
+      8,
+      2
+     ],
+     "op": "<=",
+     "thr": 13,
+     "weight": 20
+    },
+    {
+     "name": "2-set",
+     "size": 2,
+     "ordered": true,
+     "coef": [
+      22,
+      16,
+      2
+     ],
+     "op": "<=",
+     "thr": 21,
+     "weight": -16
+    },
+    {
+     "name": "vertex",
+     "size": 1,
+     "ordered": true,
+     "coef": [
+      0,
+      26,
+      2
+     ],
+     "op": "<=",
+     "thr": 31,
+     "weight": 14
+    }
+   ],
+   "edge_gates": [
+    {
+     "min_edges": 3,
+     "weight": 120
+    },
+    {
+     "min_edges": 4,
+     "weight": 48
+    }
+   ]
+  },
+  "8": {
+   "n": 8,
+   "claimed_gates": 163,
+   "const": 0,
+   "output": {
+    "op": ">",
+    "thr": -511
+   },
+   "families": [
+    {
+     "name": "3-set",
+     "size": 3,
+     "ordered": true,
+     "coef": [
+      11,
+      8,
+      1
+     ],
+     "op": "<=",
+     "thr": 10,
+     "weight": 38
+    },
+    {
+     "name": "pair",
+     "size": 2,
+     "ordered": true,
+     "coef": [
+      -12,
+      -12,
+      1
+     ],
+     "op": ">=",
+     "thr": 4,
+     "weight": -34
+    },
+    {
+     "name": "vertex",
+     "size": 1,
+     "ordered": true,
+     "coef": [
+      0,
+      -18,
+      1
+     ],
+     "op": ">=",
+     "thr": 4,
+     "weight": 32
+    },
+    {
+     "name": "ordered 4|4 split",
+     "size": 4,
+     "ordered": true,
+     "coef": [
+      1,
+      4,
+      4
+     ],
+     "op": "<=",
+     "thr": 6,
+     "weight": -66
+    }
+   ],
+   "edge_gates": [
+    {
+     "min_edges": 3,
+     "weight": -542
+    }
+   ]
+  },
+  "9": {
+   "n": 9,
+   "claimed_gates": 382,
+   "const": -3653,
+   "output": {
+    "op": ">",
+    "thr": 0
+   },
+   "families": [
+    {
+     "name": "vertex",
+     "size": 1,
+     "ordered": true,
+     "coef": [
+      0,
+      52,
+      2
+     ],
+     "op": "<=",
+     "thr": 57,
+     "weight": 258
+    },
+    {
+     "name": "pair",
+     "size": 2,
+     "ordered": true,
+     "coef": [
+      44,
+      40,
+      2
+     ],
+     "op": "<=",
+     "thr": 43,
+     "weight": -260
+    },
+    {
+     "name": "triple",
+     "size": 3,
+     "ordered": true,
+     "coef": [
+      26,
+      28,
+      2
+     ],
+     "op": "<=",
+     "thr": 31,
+     "weight": 264
+    },
+    {
+     "name": "4-set",
+     "size": 4,
+     "ordered": true,
+     "coef": [
+      20,
+      18,
+      2
+     ],
+     "op": "<=",
+     "thr": 21,
+     "weight": -272
+    },
+    {
+     "name": "5-set",
+     "size": 5,
+     "ordered": true,
+     "coef": [
+      12,
+      8,
+      2
+     ],
+     "op": "<=",
+     "thr": 13,
+     "weight": 288
+    }
+   ],
+   "edge_gates": [
+    {
+     "min_edges": 4,
+     "weight": 3396
+    }
+   ]
+  }
+ }
+}

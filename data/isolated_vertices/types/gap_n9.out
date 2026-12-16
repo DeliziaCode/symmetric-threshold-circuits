@@ -1,0 +1,109 @@
+
+INFO	n=9 maxindex=504 method=both GAP 4.16.1
+INFO	classes: S_9 has 554 conjugacy classes of subgroups
+ALL	504	720	1	-1
+TYPE	classes	9	504	720	1,1,1,6	1,1,1,6,6,6,15	(1,5,7,6,9,8) (1,6,7)(5,9,8)
+ALL	504	720	0	-1
+ALL	504	720	0	-1
+ALL	504	720	0	-1
+ALL	504	720	0	-1
+ALL	504	720	1	-1
+TYPE	classes	9	504	720	1,3,5	3,3,5,10,15	(1,7,4,5,8)(3,6,9) (3,6) (1,8)
+ALL	378	960	1	-1
+TYPE	classes	9	378	960	4,5	2,4,10,20	(2,6,3,9)(4,7,8,5) (2,3) (1,8)
+ALL	336	1080	0	-1
+ALL	315	1152	1	-1
+TYPE	classes	9	315	1152	1,8	8,12,16	(7,8) (5,6) (1,3)(4,8)(5,7)(6,9) (1,8)
+ALL	280	1296	1	1
+TYPE	classes	9	280	1296	9	9,27	(1,5,9)(2,3,7,6,4,8) (1,6,4,2,3,9)(5,7,8)
+ALL	270	1344	0	-1
+ALL	252	1440	0	-1
+ALL	252	1440	0	-1
+ALL	252	1440	0	-1
+ALL	252	1440	1	-1
+TYPE	classes	9	252	1440	1,2,6	1,2,6,12,15	(1,7,9,4,3,8) (5,6) (1,8)
+ALL	240	1512	0	0
+ALL	168	2160	0	-1
+ALL	168	2160	0	-1
+ALL	168	2160	0	-1
+ALL	144	2520	0	-1
+ALL	126	2880	1	-1
+TYPE	classes	9	126	2880	4,5	6,10,20	(1,2,8)(5,6) (1,9,3,2)(4,5,6,7)
+ALL	84	4320	1	-1
+TYPE	classes	9	84	4320	3,6	3,15,18	(1,2,8)(3,5,6,7,9,4) (1,8)(3,4)
+ALL	72	5040	1	-1
+TYPE	classes	9	72	5040	1,1,7	1,7,7,21	(1,7,9,4,3,5,8) (1,8)
+ALL	72	5040	0	-1
+ALL	72	5040	0	-1
+ALL	36	10080	1	-1
+TYPE	classes	9	36	10080	2,7	1,14,21	(1,7,9,4,3,5,8)(2,6) (1,8)
+ALL	18	20160	0	-1
+ALL	9	40320	1	-1
+TYPE	classes	9	9	40320	1,8	8,28	(1,2,5,3,4,9,7) (2,8)
+ALL	2	181440	0	0
+ALL	1	362880	1	1
+TYPE	classes	9	1	362880	9	36	(1,7,9,4,3,5,6,8) (2,8)
+INFO	classes: 30 classes of index <= 504
+INFO	maximal: expanded subgroup of index 1, classes so far 7
+INFO	maximal: expanded subgroup of index 2, classes so far 12
+INFO	maximal: expanded subgroup of index 126, classes so far 16
+INFO	maximal: expanded subgroup of index 84, classes so far 20
+INFO	maximal: expanded subgroup of index 36, classes so far 22
+INFO	maximal: expanded subgroup of index 9, classes so far 23
+INFO	maximal: expanded subgroup of index 252, classes so far 24
+INFO	maximal: expanded subgroup of index 168, classes so far 26
+INFO	maximal: expanded subgroup of index 72, classes so far 27
+INFO	maximal: expanded subgroup of index 18, classes so far 28
+INFO	maximal: expanded subgroup of index 240, classes so far 28
+INFO	maximal: expanded subgroup of index 252, classes so far 28
+INFO	maximal: expanded subgroup of index 252, classes so far 28
+INFO	maximal: expanded subgroup of index 168, classes so far 29
+INFO	maximal: expanded subgroup of index 252, classes so far 30
+INFO	maximal: expanded subgroup of index 168, classes so far 30
+INFO	maximal: expanded subgroup of index 72, classes so far 30
+INFO	maximal: expanded subgroup of index 72, classes so far 30
+INFO	maximal: expanded subgroup of index 144, classes so far 30
+INFO	maximal: 30 classes of index <= 504 (19 subgroups expanded)
+ALL	1	362880	1	1
+TYPE	maximal	9	1	362880	9	36	(1,2,3,4,5,6,7,8,9) (1,2)
+ALL	2	181440	0	0
+ALL	126	2880	1	-1
+TYPE	maximal	9	126	2880	4,5	6,10,20	(1,2,3,4,5) (6,7,8,9) (6,7) (1,2)
+ALL	84	4320	1	-1
+TYPE	maximal	9	84	4320	3,6	3,15,18	(1,2,3,4,5,6) (7,8,9) (7,8) (1,2)
+ALL	36	10080	1	-1
+TYPE	maximal	9	36	10080	2,7	1,14,21	(1,2,3,4,5,6,7) (8,9) (1,2)
+ALL	9	40320	1	-1
+TYPE	maximal	9	9	40320	1,8	8,28	(1,2,3,4,5,6,7,8) (1,2)
+ALL	280	1296	1	1
+TYPE	maximal	9	280	1296	9	9,27	(4,9,6,7,5,8) (1,4,7)(2,6,8,3,5,9)
+ALL	252	1440	0	-1
+ALL	168	2160	0	-1
+ALL	72	5040	0	-1
+ALL	18	20160	0	-1
+ALL	240	1512	0	0
+ALL	252	1440	0	-1
+ALL	378	960	1	-1
+TYPE	maximal	9	378	960	4,5	2,4,10,20	(1,2,3,4,5) (8,9) (6,9)(7,8) (1,2)
+ALL	504	720	1	-1
+TYPE	maximal	9	504	720	1,3,5	3,3,5,10,15	(1,2,3,4,5) (7,9,8) (8,9) (1,2)
+ALL	252	1440	0	-1
+ALL	168	2160	0	-1
+ALL	252	1440	1	-1
+TYPE	maximal	9	252	1440	1,2,6	1,2,6,12,15	(1,2,3,4,5,6) (8,9) (1,2)
+ALL	168	2160	0	-1
+ALL	504	720	0	-1
+ALL	72	5040	1	-1
+TYPE	maximal	9	72	5040	1,1,7	1,7,7,21	(1,2,3,4,5,6,7) (1,2)
+ALL	72	5040	0	-1
+ALL	315	1152	1	-1
+TYPE	maximal	9	315	1152	1,8	8,12,16	(2,3)(6,8,7) (1,7,2,8)(3,5,4,6)
+ALL	504	720	0	-1
+ALL	504	720	0	-1
+ALL	336	1080	0	-1
+ALL	144	2520	0	-1
+ALL	270	1344	0	-1
+ALL	504	720	1	-1
+TYPE	maximal	9	504	720	1,1,1,6	1,1,1,6,6,6,15	(1,2,3,4,5,6) (1,2)
+ALL	504	720	0	-1
+INFO	done

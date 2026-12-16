@@ -1,0 +1,63 @@
+
+INFO	n=7 maxindex=99 method=both GAP 4.16.1
+INFO	classes: S_7 has 96 conjugacy classes of subgroups
+ALL	84	60	0	-1
+ALL	84	60	0	-1
+ALL	70	72	0	-1
+ALL	70	72	0	-1
+ALL	70	72	0	-1
+ALL	70	72	1	-1
+TYPE	classes	7	70	72	1,6	6,6,9	(3,4) (1,5)(3,6)(4,7) (1,7)
+ALL	42	120	1	-1
+TYPE	classes	7	42	120	1,1,5	1,5,5,10	(3,7,6,5,4) (3,4)
+ALL	42	120	0	-1
+ALL	42	120	0	-1
+ALL	42	120	0	-1
+ALL	35	144	1	-1
+TYPE	classes	7	35	144	3,4	3,6,12	(1,6)(3,7,5) (2,6)(3,4,5,7)
+ALL	30	168	0	0
+ALL	21	240	1	-1
+TYPE	classes	7	21	240	2,5	1,10,10	(1,6,4)(3,5) (1,6,3)(2,7)(4,5)
+ALL	14	360	0	-1
+ALL	7	720	1	-1
+TYPE	classes	7	7	720	1,6	6,15	(1,4,5,6,7) (1,2)
+ALL	2	2520	0	0
+ALL	1	5040	1	1
+TYPE	classes	7	1	5040	7	21	(1,7,6,5,4,3,2) (1,2)
+INFO	classes: 17 classes of index <= 99
+INFO	maximal: expanded subgroup of index 1, classes so far 5
+INFO	maximal: expanded subgroup of index 2, classes so far 9
+INFO	maximal: expanded subgroup of index 35, classes so far 11
+INFO	maximal: expanded subgroup of index 21, classes so far 13
+INFO	maximal: expanded subgroup of index 7, classes so far 15
+INFO	maximal: expanded subgroup of index 42, classes so far 16
+INFO	maximal: expanded subgroup of index 14, classes so far 17
+INFO	maximal: expanded subgroup of index 30, classes so far 17
+INFO	maximal: expanded subgroup of index 42, classes so far 17
+INFO	maximal: expanded subgroup of index 42, classes so far 17
+INFO	maximal: expanded subgroup of index 42, classes so far 17
+INFO	maximal: 17 classes of index <= 99 (11 subgroups expanded)
+ALL	1	5040	1	1
+TYPE	maximal	7	1	5040	7	21	(1,2,3,4,5,6,7) (1,2)
+ALL	2	2520	0	0
+ALL	35	144	1	-1
+TYPE	maximal	7	35	144	3,4	3,6,12	(1,2,3,4) (5,6,7) (5,6) (1,2)
+ALL	21	240	1	-1
+TYPE	maximal	7	21	240	2,5	1,10,10	(1,2,3,4,5) (6,7) (1,2)
+ALL	7	720	1	-1
+TYPE	maximal	7	7	720	1,6	6,15	(1,2,3,4,5,6) (1,2)
+ALL	70	72	0	-1
+ALL	42	120	0	-1
+ALL	14	360	0	-1
+ALL	30	168	0	0
+ALL	70	72	0	-1
+ALL	70	72	0	-1
+ALL	42	120	1	-1
+TYPE	maximal	7	42	120	1,1,5	1,5,5,10	(1,2,3,4,5) (1,2)
+ALL	42	120	0	-1
+ALL	70	72	1	-1
+TYPE	maximal	7	70	72	1,6	6,6,9	(1,2)(4,6,5) (1,4)(2,5)(3,6)
+ALL	42	120	0	-1
+ALL	84	60	0	-1
+ALL	84	60	0	-1
+INFO	done

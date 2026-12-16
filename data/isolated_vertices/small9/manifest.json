@@ -1,0 +1,74 @@
+{
+ "format": "iso9-farkas-1 manifest",
+ "groups": [
+  {
+   "name": "A",
+   "files": [
+    "A_0.jsonl.gz"
+   ],
+   "leaves": 1001
+  },
+  {
+   "name": "R0",
+   "files": [
+    "R0_0.jsonl.gz"
+   ],
+   "leaves": 1
+  },
+  {
+   "name": "T378",
+   "files": [
+    "T378_0.jsonl.gz"
+   ],
+   "leaves": 106
+  },
+  {
+   "name": "M26x",
+   "files": [
+    "M26x_0.jsonl.gz"
+   ],
+   "leaves": 517
+  },
+  {
+   "name": "M3a6x",
+   "files": [
+    "M3a6x_0.jsonl.gz"
+   ],
+   "leaves": 7582
+  },
+  {
+   "name": "QQQ6x",
+   "files": [
+    "QQQ6x_0.jsonl.gz"
+   ],
+   "leaves": 9260
+  },
+  {
+   "name": "T252nx",
+   "files": [
+    "T252nx_0.jsonl.gz",
+    "T252nx_1.jsonl.gz",
+    "T252nx_2.jsonl.gz",
+    "T252nx_3.jsonl.gz",
+    "T252nx_4.jsonl.gz",
+    "T252nx_5.jsonl.gz",
+    "T252nx_6.jsonl.gz",
+    "T252nx_7.jsonl.gz",
+    "T252nx_8.jsonl.gz"
+   ],
+   "leaves": 10953,
+   "slow": true
+  },
+  {
+   "name": "S1c6x",
+   "files": [
+    "S1c6x_0.jsonl.gz",
+    "S1c6x_1.jsonl.gz",
+    "S1c6x_2.jsonl.gz",
+    "S1c6x_3.jsonl.gz"
+   ],
+   "leaves": 43435,
+   "slow": true
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+
+INFO	n=11 maxindex=1847 method=maximal GAP 4.16.1
+INFO	maximal: expanded subgroup of index 1, classes so far 7
+INFO	maximal: expanded subgroup of index 2, classes so far 12
+INFO	maximal: expanded subgroup of index 462, classes so far 14
+INFO	maximal: expanded subgroup of index 330, classes so far 18
+INFO	maximal: expanded subgroup of index 165, classes so far 21
+INFO	maximal: expanded subgroup of index 55, classes so far 23
+INFO	maximal: expanded subgroup of index 11, classes so far 24
+INFO	maximal: expanded subgroup of index 660, classes so far 25
+INFO	maximal: expanded subgroup of index 330, classes so far 27
+INFO	maximal: expanded subgroup of index 110, classes so far 28
+INFO	maximal: expanded subgroup of index 22, classes so far 28
+INFO	maximal: expanded subgroup of index 660, classes so far 28
+INFO	maximal: expanded subgroup of index 660, classes so far 28
+INFO	maximal: expanded subgroup of index 330, classes so far 29
+INFO	maximal: expanded subgroup of index 495, classes so far 30
+INFO	maximal: expanded subgroup of index 330, classes so far 30
+INFO	maximal: expanded subgroup of index 110, classes so far 30
+INFO	maximal: expanded subgroup of index 110, classes so far 30
+INFO	maximal: expanded subgroup of index 660, classes so far 30
+INFO	maximal: expanded subgroup of index 220, classes so far 30
+INFO	maximal: 30 classes of index <= 1847 (20 subgroups expanded)
+ALL	1	39916800	1	1
+TYPE	maximal	11	1	39916800	11	55	(1,2,3,4,5,6,7,8,9,10,11) (1,2)
+ALL	2	19958400	0	0
+ALL	462	86400	1	-1
+TYPE	maximal	11	462	86400	5,6	10,15,30	(1,2,3,4,5,6) (7,8,9,10,11) (7,8) (1,2)
+ALL	330	120960	1	-1
+TYPE	maximal	11	330	120960	4,7	6,21,28	(1,2,3,4,5,6,7) (8,9,10,11) (8,9) (1,2)
+ALL	165	241920	1	-1
+TYPE	maximal	11	165	241920	3,8	3,24,28	(1,2,3,4,5,6,7,8) (9,10,11) (9,10) (1,2)
+ALL	55	725760	1	-1
+TYPE	maximal	11	55	725760	2,9	1,18,36	(1,2,3,4,5,6,7,8,9) (10,11) (1,2)
+ALL	11	3628800	1	-1
+TYPE	maximal	11	11	3628800	1,10	10,45	(1,2,3,4,5,6,7,8,9,10) (1,2)
+ALL	924	43200	0	-1
+ALL	660	60480	0	-1
+ALL	330	120960	0	-1
+ALL	110	362880	0	-1
+ALL	22	1814400	0	-1
+ALL	924	43200	0	-1
+ALL	924	43200	0	-1
+ALL	660	60480	0	-1
+ALL	990	40320	1	-1
+TYPE	maximal	11	990	40320	4,7	2,4,21,28	(1,2,3,4,5,6,7) (10,11) (8,11)(9,10) (1,2)
+ALL	1320	30240	1	-1
+TYPE	maximal	11	1320	30240	1,3,7	3,3,7,21,21	(1,2,3,4,5,6,7) (9,11,10) (10,11) (1,2)
+ALL	660	60480	0	-1
+ALL	330	120960	0	-1
+ALL	495	80640	1	-1
+TYPE	maximal	11	495	80640	1,2,8	1,2,8,16,28	(1,2,3,4,5,6,7,8) (10,11) (1,2)
+ALL	330	120960	0	-1
+ALL	110	362880	1	-1
+TYPE	maximal	11	110	362880	1,1,9	1,9,9,36	(1,2,3,4,5,6,7,8,9) (1,2)
+ALL	110	362880	0	-1
+ALL	1386	28800	1	-1
+TYPE	maximal	11	1386	28800	1,10	10,20,25	(1,6,4,8,5,7,2,9,3,10) (1,8,4,6,2,7)(3,9,5,10)
+ALL	1320	30240	0	-1
+ALL	990	40320	0	-1
+ALL	660	60480	0	-1
+ALL	220	181440	0	-1
+ALL	990	40320	1	-1
+TYPE	maximal	11	990	40320	1,1,1,8	1,1,1,8,8,8,28	(1,2,3,4,5,6,7,8) (1,2)
+ALL	990	40320	0	-1
+INFO	done

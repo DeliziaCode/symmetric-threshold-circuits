@@ -1,0 +1,4605 @@
+{
+ "format": "orbit-conditions-v1",
+ "definitions": [
+  "n is the number of vertices; k = floor(n/2); s is the size of the complement S of the orbit Delta and d = n - s = |Delta|.",
+  "B is the index bound of the lemma at hand (stated in each row); R_s = B/binom(n,s) as a rational number.",
+  "P(d;r,l) = d!/((l!)^r r!) is the number of partitions of a d-set into r blocks of size l; in the rows 'r, l' range over r >= 3, l >= 2, r*l = d.",
+  "Bochert's bound for a primitive group of degree d not containing Alt(d) is ceil(d/2)!; two blocks (r = 2) give P(d;2,d/2) = (1/2) binom(d,d/2).",
+  "Condition C1 is d!/R_s >= 2, C2 is P(d;r,l) >= R_s for every r >= 3, l >= 2, r*l = d, C3 is ceil(d/2)! >= R_s, C4 is the two-block inequality R_s < (1/2) binom(d,d/2).",
+  "kind = computed means the note says the condition is checked by exact computation; kind = supplementary means an inequality or number the note proves by hand or quotes, which the checker also recomputes.",
+  "Each row lists the exceptions (cases where the inequality is false) that the note states; the checker passes a row only if the set of failing cases equals the stated list exactly."
+ ],
+ "families": [
+  {
+   "id": "B3.C1",
+   "lemma": "Lemma 'B3' (orbits below C(n+1,n/2)), step 'B3:7'",
+   "line": "716-723",
+   "range": "even n, 10 <= n <= 400; 0 <= s <= k-2",
+   "text": "d!/R_s >= 2   (B = binom(n+1,k))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B3.C2",
+   "lemma": "Lemma 'B3' (orbits below C(n+1,n/2)), step 'B3:7'",
+   "line": "716-723",
+   "range": "even n, 10 <= n <= 400; 0 <= s <= k-2",
+   "text": "P(d;r,l) >= R_s for every r>=3, l>=2, r*l=d   (B = binom(n+1,k))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B3.C3",
+   "lemma": "Lemma 'B3' (orbits below C(n+1,n/2)), step 'B3:7'",
+   "line": "716-723",
+   "range": "even n, 10 <= n <= 400; 0 <= s <= k-2",
+   "text": "ceil(d/2)! >= R_s   (B = binom(n+1,k))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": [
+    {
+     "n": 10,
+     "s": 0
+    },
+    {
+     "n": 12,
+     "s": 0
+    },
+    {
+     "n": 14,
+     "s": 0
+    }
+   ]
+  },
+  {
+   "id": "B3odd.C1",
+   "lemma": "Lemma 'B3odd' (odd n, orbits below C(n,k)+C(n,k-2)), step 'B3o:4'",
+   "line": "777-781",
+   "range": "odd n, 11 <= n <= 401; 0 <= s <= k-3",
+   "text": "d!/R_s >= 2   (B = binom(n,k)+binom(n,k-2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.C2",
+   "lemma": "Lemma 'B3odd' (odd n, orbits below C(n,k)+C(n,k-2)), step 'B3o:4'",
+   "line": "777-781",
+   "range": "odd n, 11 <= n <= 401; 0 <= s <= k-3",
+   "text": "P(d;r,l) >= R_s for every r>=3, l>=2, r*l=d   (B = binom(n,k)+binom(n,k-2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.C3",
+   "lemma": "Lemma 'B3odd' (odd n, orbits below C(n,k)+C(n,k-2)), step 'B3o:4'",
+   "line": "777-781",
+   "range": "odd n, 11 <= n <= 401; 0 <= s <= k-3",
+   "text": "ceil(d/2)! >= R_s   (B = binom(n,k)+binom(n,k-2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4.C1",
+   "lemma": "Lemma 'B4' (orbits below C(n,k)+2C(n,k-1)), step 'B4:7'",
+   "line": "862-864",
+   "range": "even n, 16 <= n <= 400; 0 <= s <= k-2",
+   "text": "d!/R_s >= 2   (B = binom(n,k)+2 binom(n,k-1))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4.C2",
+   "lemma": "Lemma 'B4' (orbits below C(n,k)+2C(n,k-1)), step 'B4:7'",
+   "line": "862-864",
+   "range": "even n, 16 <= n <= 400; 0 <= s <= k-2",
+   "text": "P(d;r,l) >= R_s for every r>=3, l>=2, r*l=d   (B = binom(n,k)+2 binom(n,k-1))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4.C3",
+   "lemma": "Lemma 'B4' (orbits below C(n,k)+2C(n,k-1)), step 'B4:7'",
+   "line": "862-864",
+   "range": "even n, 16 <= n <= 400; 0 <= s <= k-2",
+   "text": "ceil(d/2)! >= R_s   (B = binom(n,k)+2 binom(n,k-1))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.C1",
+   "lemma": "Lemma 'B4odd' (odd n, orbits below C(n,k)+C(n,k-1)+C(n,k-2)), step 'B4o:4'",
+   "line": "897-900",
+   "range": "odd n, 17 <= n <= 401; 0 <= s <= k-3",
+   "text": "d!/R_s >= 2   (B = binom(n,k)+binom(n,k-1)+binom(n,k-2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.C2",
+   "lemma": "Lemma 'B4odd' (odd n, orbits below C(n,k)+C(n,k-1)+C(n,k-2)), step 'B4o:4'",
+   "line": "897-900",
+   "range": "odd n, 17 <= n <= 401; 0 <= s <= k-3",
+   "text": "P(d;r,l) >= R_s for every r>=3, l>=2, r*l=d   (B = binom(n,k)+binom(n,k-1)+binom(n,k-2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.C3",
+   "lemma": "Lemma 'B4odd' (odd n, orbits below C(n,k)+C(n,k-1)+C(n,k-2)), step 'B4o:4'",
+   "line": "897-900",
+   "range": "odd n, 17 <= n <= 401; 0 <= s <= k-3",
+   "text": "ceil(d/2)! >= R_s   (B = binom(n,k)+binom(n,k-1)+binom(n,k-2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.C1",
+   "lemma": "Lemma 'iiL' (odd n, orbits below L), step 'iiL:2'",
+   "line": "974-977",
+   "range": "odd n, 17 <= n <= 401; 0 <= s <= k-3",
+   "text": "d!/R_s >= 2   (B = L = 2 binom(n,k)+binom(n,k-1))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.C2",
+   "lemma": "Lemma 'iiL' (odd n, orbits below L), step 'iiL:2'",
+   "line": "974-977",
+   "range": "odd n, 17 <= n <= 401; 0 <= s <= k-3",
+   "text": "P(d;r,l) >= R_s for every r>=3, l>=2, r*l=d   (B = L = 2 binom(n,k)+binom(n,k-1))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.C3",
+   "lemma": "Lemma 'iiL' (odd n, orbits below L), step 'iiL:2'",
+   "line": "974-977",
+   "range": "odd n, 17 <= n <= 401; 0 <= s <= k-3",
+   "text": "ceil(d/2)! >= R_s   (B = L = 2 binom(n,k)+binom(n,k-1))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B3.C4",
+   "lemma": "Lemma 'B3', step 'B3:52'",
+   "line": "689-692",
+   "range": "even n, 10 <= n <= 400; even s, 2 <= s <= k-2",
+   "text": "two blocks: R_s < (1/2) binom(d,d/2)   (B' = binom(n+1,k); d = n-s even)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    },
+    {
+     "loop": "s",
+     "from": "2",
+     "to": "k-2",
+     "step": 2
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "R",
+   "op": "<",
+   "rhs": "binom(d,d//2)/2",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.C4",
+   "lemma": "Lemma 'B3odd', step 'B3o:4'",
+   "line": "776-778",
+   "range": "odd n, 11 <= n <= 401; odd s, 1 <= s <= k-3",
+   "text": "two blocks: R_s < (1/2) binom(d,d/2)   (B'' = binom(n,k)+binom(n,k-2); d = n-s even)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-3",
+     "step": 2
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "R",
+   "op": "<",
+   "rhs": "binom(d,d//2)/2",
+   "exceptions": []
+  },
+  {
+   "id": "B4.C4",
+   "lemma": "Lemma 'B4', step 'B4:5'",
+   "line": "848-851",
+   "range": "even n, 16 <= n <= 400; even s, 2 <= s <= k-2",
+   "text": "two blocks: R_s < (1/2) binom(d,d/2)   (B* = binom(n,k)+2 binom(n,k-1); d = n-s even)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "2",
+     "to": "k-2",
+     "step": 2
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "R",
+   "op": "<",
+   "rhs": "binom(d,d//2)/2",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.C4",
+   "lemma": "Lemma 'B4odd', step 'B4o:4'",
+   "line": "897-899",
+   "range": "odd n, 17 <= n <= 401; odd s, 1 <= s <= k-3",
+   "text": "two blocks: R_s < (1/2) binom(d,d/2)   (B*odd = binom(n,k)+binom(n,k-1)+binom(n,k-2); d = n-s even)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-3",
+     "step": 2
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "R",
+   "op": "<",
+   "rhs": "binom(d,d//2)/2",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.C4",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "976-977",
+   "range": "odd n, 17 <= n <= 401; odd s, 1 <= s <= k-3",
+   "text": "two blocks: R_s < (1/2) binom(d,d/2)   (L = 2 binom(n,k)+binom(n,k-1); d = n-s even)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-3",
+     "step": 2
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "R",
+   "op": "<",
+   "rhs": "binom(d,d//2)/2",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.ge",
+   "lemma": "Lemma 'imprim' (imprimitive count), statement",
+   "line": "559",
+   "range": "8 <= d <= 400",
+   "text": "P(d;r,l) >= binom(d, floor(d/2)) for every r>=3, l>=2 with r*l = d >= 8",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "8",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "binom(d,d//2)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.two",
+   "lemma": "Lemma 'imprim', statement (r=2)",
+   "line": "559-560",
+   "range": "even d, 2 <= d <= 400",
+   "text": "P(d;2,d/2) = (1/2) binom(d,d/2)",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "2",
+     "to": "400",
+     "step": 2
+    }
+   ],
+   "lhs": "2*P(d,2,d//2)",
+   "op": "==",
+   "rhs": "binom(d,d//2)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I4",
+   "lemma": "Lemma 'imprim', step 'I:4' (the finite cases)",
+   "line": "578-579",
+   "range": "3 <= r <= 8, 2 <= l <= 9, d = r*l >= 8 (so 8 <= d <= 72, inside [8,400])",
+   "text": "P(d;r,l) >= binom(d, floor(d/2))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "8"
+    },
+    {
+     "loop": "l",
+     "from": "2",
+     "to": "9"
+    },
+    {
+     "def": "d",
+     "expr": "r*l"
+    },
+    {
+     "where": "d>=8"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "binom(d,d//2)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I1a",
+   "lemma": "Lemma 'imprim', step 'I:1'",
+   "line": "564",
+   "range": "8 <= d <= 400, r>=3, l>=2",
+   "text": "P(d;r,l) = prod_{i=1..r} binom(i*l-1, l-1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "8",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": "==",
+   "rhs": "chain(r,l)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I1b",
+   "lemma": "Lemma 'imprim', step 'I:1'",
+   "line": "564-565",
+   "range": "8 <= d <= 400, r>=3, l>=2, 1 <= i <= r",
+   "text": "binom(i*l-1, l-1) >= i^(l-1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "8",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    },
+    {
+     "loop": "i",
+     "from": "1",
+     "to": "r"
+    }
+   ],
+   "lhs": "binom(i*l-1,l-1)",
+   "op": ">=",
+   "rhs": "i**(l-1)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I2fact",
+   "lemma": "Lemma 'imprim', step 'I:2'",
+   "line": "567-568",
+   "range": "9 <= m <= 400",
+   "text": "m! >= 4^m (for m >= 9)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "m",
+     "from": "9",
+     "to": "400"
+    }
+   ],
+   "lhs": "fact(m)",
+   "op": ">=",
+   "rhs": "4**m",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I2a",
+   "lemma": "Lemma 'imprim', step 'I:2'",
+   "line": "567",
+   "range": "r>=9, l>=2, 18 <= d = r*l <= 400",
+   "text": "P(d;r,l) >= (r!)^(l-1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "18",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "9",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "fact(r)**(l-1)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I2b",
+   "lemma": "Lemma 'imprim', step 'I:2'",
+   "line": "567",
+   "range": "r>=9, l>=2, 18 <= d = r*l <= 400",
+   "text": "(r!)^(l-1) >= 4^(r(l-1))",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "18",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "9",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "fact(r)**(l-1)",
+   "op": ">=",
+   "rhs": "4**(r*(l-1))",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I2c",
+   "lemma": "Lemma 'imprim', step 'I:2'",
+   "line": "567",
+   "range": "r>=9, l>=2, 18 <= d = r*l <= 400",
+   "text": "4^(r(l-1)) >= 2^(r*l)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "18",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "9",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "4**(r*(l-1))",
+   "op": ">=",
+   "rhs": "2**(r*l)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I2d",
+   "lemma": "Lemma 'imprim', step 'I:2'",
+   "line": "567",
+   "range": "r>=9, l>=2, 18 <= d = r*l <= 400",
+   "text": "2^(r*l) >= binom(d, floor(d/2))",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "d",
+     "from": "18",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "9",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "2**(r*l)",
+   "op": ">=",
+   "rhs": "binom(d,d//2)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I3central",
+   "lemma": "Lemma 'central' (central binomial)",
+   "line": "529-531",
+   "range": "1 <= l <= 400",
+   "text": "binom(2l,l) >= 4^l/(2 sqrt(l))   (squared: 4 l binom(2l,l)^2 >= 16^l)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "l",
+     "from": "1",
+     "to": "400"
+    }
+   ],
+   "lhs": "4*l*binom(2*l,l)**2",
+   "op": ">=",
+   "rhs": "16**l",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I3a",
+   "lemma": "Lemma 'imprim', step 'I:3'",
+   "line": "570-571",
+   "range": "3 <= r <= 8, 10 <= l <= 400",
+   "text": "P(r*l;r,l) >= (1/2) binom(2l,l) 3^((l-1)(r-2))",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "l",
+     "from": "10",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "8"
+    },
+    {
+     "def": "d",
+     "expr": "r*l"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "binom(2*l,l)//2*3**((l-1)*(r-2))",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I3b",
+   "lemma": "Lemma 'imprim', step 'I:3'",
+   "line": "571",
+   "range": "3 <= r <= 8, 10 <= l <= 400",
+   "text": "(1/2) binom(2l,l) 3^((l-1)(r-2)) >= 2^(r*l)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "l",
+     "from": "10",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "8"
+    },
+    {
+     "def": "d",
+     "expr": "r*l"
+    }
+   ],
+   "lhs": "binom(2*l,l)//2*3**((l-1)*(r-2))",
+   "op": ">=",
+   "rhs": "2**(r*l)",
+   "exceptions": []
+  },
+  {
+   "id": "IMPR.I3c",
+   "lemma": "Lemma 'imprim', step 'I:3'",
+   "line": "571-577",
+   "range": "3 <= r <= 8, 10 <= l <= 400",
+   "text": "(4^l/(4 sqrt(l))) 3^((l-1)(r-2)) >= 2^(r*l)   (squared: 16^l 9^((l-1)(r-2)) >= 16 l 4^(r*l))",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "l",
+     "from": "10",
+     "to": "400"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "8"
+    },
+    {
+     "def": "d",
+     "expr": "r*l"
+    }
+   ],
+   "lhs": "16**l*9**((l-1)*(r-2))",
+   "op": ">=",
+   "rhs": "16*l*4**(r*l)",
+   "exceptions": []
+  },
+  {
+   "id": "M4.id",
+   "lemma": "Lemma 'M' (restriction), step 'M:4'",
+   "line": "548-549",
+   "range": "6 <= n <= 401, 0 <= s <= k",
+   "text": "binom(n,k)/binom(n,s) = binom(d,k-s)/binom(k,s), d = n-s",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "6",
+     "to": "401"
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    }
+   ],
+   "lhs": "binom(n,k)/binom(n,s)",
+   "op": "==",
+   "rhs": "binom(d,k-s)/binom(k,s)",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S1",
+   "lemma": "Lemma 'B3', B3:1 and step 'B3:1'",
+   "line": "653-659",
+   "range": "even n, 10 <= n <= 400",
+   "text": "B' = binom(n,k)(2k+1)/(k+1) < 2 binom(n,k)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "B",
+   "op": "==",
+   "rhs": "binom(n,k)*(2*k+1)/(k+1)",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S1b",
+   "lemma": "Lemma 'B3', step 'B3:1'",
+   "line": "653-659",
+   "range": "even n, 10 <= n <= 400",
+   "text": "B' < 2 binom(n,k)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "B",
+   "op": "<",
+   "rhs": "2*binom(n,k)",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S2",
+   "lemma": "Lemma 'B3', step 'B3:2'",
+   "line": "661-662",
+   "range": "even n, 10 <= n <= 400",
+   "text": "B'/binom(n,k+1) = (2k+1)/k < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "B/binom(n,k+1)",
+   "op": "<",
+   "rhs": "3",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S3a",
+   "lemma": "Lemma 'B3', step 'B3:3'",
+   "line": "675",
+   "range": "even n, 10 <= n <= 400",
+   "text": "(k+1)! >= 4! (k-2)!",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "fact(k+1)",
+   "op": ">=",
+   "rhs": "24*fact(k-2)",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S3b",
+   "lemma": "Lemma 'B3', step 'B3:3'",
+   "line": "676-677",
+   "range": "even n, 10 <= n <= 400",
+   "text": "(k-1) binom(n,k+1) >= B'   (and (k-1)k >= 2k+1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "(k-1)*binom(n,k+1)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S3c",
+   "lemma": "Lemma 'B3', step 'B3:3'",
+   "line": "676-677",
+   "range": "even n, 10 <= n <= 400",
+   "text": "(k-1) k >= 2k+1",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "(k-1)*k",
+   "op": ">=",
+   "rhs": "2*k+1",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S4",
+   "lemma": "Lemma 'B3', step 'B3:52'",
+   "line": "689",
+   "range": "even n, 10 <= n <= 400; even s, 2 <= s <= k-2",
+   "text": "binom(k,s) > 4",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "2",
+     "to": "k-2",
+     "step": 2
+    }
+   ],
+   "lhs": "binom(k,s)",
+   "op": ">",
+   "rhs": "4",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S5",
+   "lemma": "Lemma 'B3', step 'B3:53'",
+   "line": "695",
+   "range": "even n, 10 <= n <= 400",
+   "text": "B'/((1/2) binom(n,k)) < 4",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "B/(binom(n,k)/2)",
+   "op": "<",
+   "rhs": "4",
+   "exceptions": []
+  },
+  {
+   "id": "B3.S5b",
+   "lemma": "Lemma 'B3', step 'B3:53'",
+   "line": "697-699",
+   "range": "even n, 10 <= n <= 400",
+   "text": "k! > 6",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "fact(k)",
+   "op": ">",
+   "rhs": "6",
+   "exceptions": []
+  },
+  {
+   "id": "B3.tailB",
+   "lemma": "Lemma 'B3', step 'B3:7' (estimate for n > 400, premise tested for n <= 400)",
+   "line": "721",
+   "range": "even n, 10 <= n <= 400",
+   "text": "B' <= 2^n",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "10",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n+1,k)"
+    }
+   ],
+   "lhs": "B",
+   "op": "<=",
+   "rhs": "2**n",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S1",
+   "lemma": "Lemma 'B3odd'",
+   "line": "743",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "B'' < 2 binom(n,k)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B",
+   "op": "<",
+   "rhs": "2*binom(n,k)",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S2a",
+   "lemma": "Lemma 'B3odd'",
+   "line": "744",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "binom(n,k-1) = binom(n,k) k/(k+2)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "binom(n,k-1)",
+   "op": "==",
+   "rhs": "binom(n,k)*k/(k+2)",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S2b",
+   "lemma": "Lemma 'B3odd'",
+   "line": "744",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "binom(n,k-2) = binom(n,k) k(k-1)/((k+2)(k+3))",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "binom(n,k-2)",
+   "op": "==",
+   "rhs": "binom(n,k)*k*(k-1)/((k+2)*(k+3))",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S3a",
+   "lemma": "Lemma 'B3odd', step 'B3o:2'",
+   "line": "750-753",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "B''/binom(n,k-1) < 2(k+2)/k",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k-1)",
+   "op": "<",
+   "rhs": "2*(k+2)/k",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S3b",
+   "lemma": "Lemma 'B3odd', step 'B3o:2'",
+   "line": "751",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "2(k+2)/k <= 14/5",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "2*(k+2)/k",
+   "op": "<=",
+   "rhs": "14/5",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S3c",
+   "lemma": "Lemma 'B3odd', step 'B3o:2'",
+   "line": "751-752",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "B''/binom(n,k-2) = 1 + (k+2)(k+3)/(k(k-1))",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k-2)",
+   "op": "==",
+   "rhs": "1+(k+2)*(k+3)/(k*(k-1))",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S3d",
+   "lemma": "Lemma 'B3odd', step 'B3o:2'",
+   "line": "752",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "1 + (k+2)(k+3)/(k(k-1)) <= 19/5",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "1+(k+2)*(k+3)/(k*(k-1))",
+   "op": "<=",
+   "rhs": "19/5",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S3e",
+   "lemma": "Lemma 'B3odd', step 'B3o:2'",
+   "line": "750-753",
+   "range": "odd n, 11 <= n <= 401; j = k-1, k-2",
+   "text": "B''/binom(n,j) < k+2 (the index is less than |A| >= k+2)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    },
+    {
+     "loop": "j",
+     "from": "k-2",
+     "to": "k-1"
+    }
+   ],
+   "lhs": "B/binom(n,j)",
+   "op": "<",
+   "rhs": "k+2",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S4a",
+   "lemma": "Lemma 'B3odd', step 'B3o:32'",
+   "line": "769",
+   "range": "odd n, 13 <= n <= 401 (k >= 6)",
+   "text": "(k+3)! >= 7! (k-3)!",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "13",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "fact(k+3)",
+   "op": ">=",
+   "rhs": "5040*fact(k-3)",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S4b",
+   "lemma": "Lemma 'B3odd', step 'B3o:32'",
+   "line": "769-771",
+   "range": "odd n, 13 <= n <= 401 (k >= 6)",
+   "text": "(k-2) binom(n,k-2) >= B''",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "13",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "(k-2)*binom(n,k-2)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S4c",
+   "lemma": "Lemma 'B3odd', step 'B3o:32'",
+   "line": "770-771",
+   "range": "odd n, 13 <= n <= 401 (k >= 6)",
+   "text": "(k-3) k (k-1) >= (k+2)(k+3)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "13",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "(k-3)*k*(k-1)",
+   "op": ">=",
+   "rhs": "(k+2)*(k+3)",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.S5",
+   "lemma": "Lemma 'B3odd', step 'B3o:4'",
+   "line": "777",
+   "range": "odd n, 11 <= n <= 401; odd s, 1 <= s <= k-3",
+   "text": "binom(k,s) >= k > 4",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-3",
+     "step": 2
+    }
+   ],
+   "lhs": "binom(k,s)",
+   "op": ">=",
+   "rhs": "k",
+   "exceptions": []
+  },
+  {
+   "id": "B3odd.tailB",
+   "lemma": "Lemma 'B3odd', step 'B3o:4' (estimate for n > 401, premise tested for n <= 401)",
+   "line": "780-781",
+   "range": "odd n, 11 <= n <= 401",
+   "text": "B'' <= 2^n",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "11",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B",
+   "op": "<=",
+   "rhs": "2**n",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S1",
+   "lemma": "Lemma 'B4'",
+   "line": "826",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B*/binom(n,k) = 1 + 2k/(k+1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "==",
+   "rhs": "1+2*k/(k+1)",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S1b",
+   "lemma": "Lemma 'B4'",
+   "line": "826",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B*/binom(n,k) < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "3",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S2a",
+   "lemma": "Lemma 'B4', step 'B4:2'",
+   "line": "835",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B*/binom(n,k+1) = (k+1)/k + 2",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k+1)",
+   "op": "==",
+   "rhs": "(k+1)/k+2",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S2b",
+   "lemma": "Lemma 'B4', step 'B4:2'",
+   "line": "835",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B*/binom(n,k+1) < 4",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k+1)",
+   "op": "<",
+   "rhs": "4",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S3a",
+   "lemma": "Lemma 'B4', step 'B4:3'",
+   "line": "840",
+   "range": "even n, 16 <= n <= 400",
+   "text": "(k-1) binom(n,k+1) >= B*",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "(k-1)*binom(n,k+1)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S3b",
+   "lemma": "Lemma 'B4', step 'B4:3'",
+   "line": "841",
+   "range": "even n, 16 <= n <= 400",
+   "text": "k^2 - 4k - 1 >= 0, i.e. k^2 >= 4k+1",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "k*k",
+   "op": ">=",
+   "rhs": "4*k+1",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S4a",
+   "lemma": "Lemma 'B4', step 'B4:5'",
+   "line": "849",
+   "range": "even n, 16 <= n <= 400",
+   "text": "binom(k,2) >= 28",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "binom(k,2)",
+   "op": ">=",
+   "rhs": "28",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S4b",
+   "lemma": "Lemma 'B4', step 'B4:5'",
+   "line": "849",
+   "range": "even n, 16 <= n <= 400; even s, 2 <= s <= k-2",
+   "text": "binom(k,s) >= 28",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "2",
+     "to": "k-2",
+     "step": 2
+    }
+   ],
+   "lhs": "binom(k,s)",
+   "op": ">=",
+   "rhs": "28",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S4c",
+   "lemma": "Lemma 'B4', step 'B4:5'",
+   "line": "851",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B*/((1/2) binom(n,k)) < 6",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/(binom(n,k)/2)",
+   "op": "<",
+   "rhs": "6",
+   "exceptions": []
+  },
+  {
+   "id": "B4.S4d",
+   "lemma": "Lemma 'B4', step 'B4:5'",
+   "line": "853-855",
+   "range": "even n, 16 <= n <= 400",
+   "text": "k! > 120 = 5!",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "fact(k)",
+   "op": ">",
+   "rhs": "120",
+   "exceptions": []
+  },
+  {
+   "id": "B4.tailB",
+   "lemma": "Lemma 'B4', step 'B4:7' (estimate for n > 400, premise tested for n <= 400)",
+   "line": "865",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B* <= 3 binom(n,k) <= 2^n",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "3*binom(n,k)",
+   "op": "<=",
+   "rhs": "2**n",
+   "exceptions": []
+  },
+  {
+   "id": "B4.tailB2",
+   "lemma": "Lemma 'B4', step 'B4:7'",
+   "line": "865",
+   "range": "even n, 16 <= n <= 400",
+   "text": "B* <= 3 binom(n,k)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B",
+   "op": "<=",
+   "rhs": "3*binom(n,k)",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S1",
+   "lemma": "Lemma 'B4odd', step 'B4o:1'",
+   "line": "883",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "B*odd/binom(n,k) < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "3",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S2a",
+   "lemma": "Lemma 'B4odd', step 'B4o:2'",
+   "line": "886",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "B*odd/binom(n,k-1) = (k+2)/k + 1 + (k-1)/(k+3)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k-1)",
+   "op": "==",
+   "rhs": "(k+2)/k+1+(k-1)/(k+3)",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S2b",
+   "lemma": "Lemma 'B4odd', step 'B4o:2'",
+   "line": "886",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "B*odd/binom(n,k-1) < 4",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k-1)",
+   "op": "<",
+   "rhs": "4",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S2c",
+   "lemma": "Lemma 'B4odd', step 'B4o:2'",
+   "line": "887",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "B*odd/binom(n,k-2) = (k+2)(k+3)/(k(k-1)) + (k+3)/(k-1) + 1",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k-2)",
+   "op": "==",
+   "rhs": "(k+2)*(k+3)/(k*(k-1))+(k+3)/(k-1)+1",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S2d",
+   "lemma": "Lemma 'B4odd', step 'B4o:2'",
+   "line": "887",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "B*odd/binom(n,k-2) < 5",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B/binom(n,k-2)",
+   "op": "<",
+   "rhs": "5",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S2e",
+   "lemma": "Lemma 'B4odd', step 'B4o:2'",
+   "line": "887-888",
+   "range": "odd n, 17 <= n <= 401; j = k-1, k-2",
+   "text": "B*odd/binom(n,j) < k+2 (the index is less than |A| >= k+2)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    },
+    {
+     "loop": "j",
+     "from": "k-2",
+     "to": "k-1"
+    }
+   ],
+   "lhs": "B/binom(n,j)",
+   "op": "<",
+   "rhs": "k+2",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S2f",
+   "lemma": "Lemma 'B4odd', step 'B4o:2' (values at k=8)",
+   "line": "888",
+   "range": "n = 17; j = k-1, k-2",
+   "text": "at k=8 the two ratios B*odd/binom(n,k-1) and B*odd/binom(n,k-2) are below 2.89 and 4.54",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      17
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    },
+    {
+     "loop": "j",
+     "from": "k-2",
+     "to": "k-1"
+    },
+    {
+     "def": "c",
+     "expr": "289 if j==k-1 else 454"
+    }
+   ],
+   "lhs": "B/binom(n,j)",
+   "op": "<",
+   "rhs": "c/100",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S3a",
+   "lemma": "Lemma 'B4odd', step 'B4o:3'",
+   "line": "892",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "(k-3) binom(n,k-2) >= binom(n,k) + binom(n,k-1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "(k-3)*binom(n,k-2)",
+   "op": ">=",
+   "rhs": "binom(n,k)+binom(n,k-1)",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S3b",
+   "lemma": "Lemma 'B4odd', step 'B4o:3'",
+   "line": "892",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "(k-2) binom(n,k-2) >= B*odd",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "(k-2)*binom(n,k-2)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S3c",
+   "lemma": "Lemma 'B4odd', step 'B4o:3' (values at k=8)",
+   "line": "892-893",
+   "range": "n = 17",
+   "text": "at k=8: k-3 = 5 against binom(n,k)/binom(n,k-2) + binom(n,k-1)/binom(n,k-2) = 110/56 + 11/7 < 3.6",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      17
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "36*binom(n,k-2)",
+   "op": ">",
+   "rhs": "10*(binom(n,k)+binom(n,k-1))",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S3d",
+   "lemma": "Lemma 'B4odd', step 'B4o:3' (values at k=8)",
+   "line": "892-893",
+   "range": "n = 17",
+   "text": "k-3 = 5 at k = 8",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      17
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "k-3",
+   "op": "==",
+   "rhs": "5",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.S4",
+   "lemma": "Lemma 'B4odd', step 'B4o:4'",
+   "line": "897",
+   "range": "odd n, 17 <= n <= 401; odd s, 1 <= s <= k-3",
+   "text": "binom(k,s) >= k >= 8",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-3",
+     "step": 2
+    }
+   ],
+   "lhs": "binom(k,s)",
+   "op": ">=",
+   "rhs": "k",
+   "exceptions": []
+  },
+  {
+   "id": "B4odd.tailB",
+   "lemma": "Lemma 'B4odd', step 'B4o:4' (estimate for n > 401, premise tested for n <= 401)",
+   "line": "900",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "B*odd <= 2^n",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-2)"
+    }
+   ],
+   "lhs": "B",
+   "op": "<=",
+   "rhs": "2**n",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S1",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "971",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "L/binom(n,k) = 2 + k/(k+2) < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "==",
+   "rhs": "2+k/(k+2)",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S1b",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "971",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "L/binom(n,k) < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "3",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S2a",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "972",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "L/binom(n,k-1) = 3 + 4/k",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k-1)",
+   "op": "==",
+   "rhs": "3+4/k",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S2b",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "972-973",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "L/binom(n,k-2) = 2(k+2)(k+3)/(k(k-1)) + (k+3)/(k-1)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k-2)",
+   "op": "==",
+   "rhs": "2*(k+2)*(k+3)/(k*(k-1))+(k+3)/(k-1)",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S2c",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "972-973",
+   "range": "odd n, 17 <= n <= 401; j = k-1, k-2",
+   "text": "L/binom(n,j) < k+2",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    },
+    {
+     "loop": "j",
+     "from": "k-2",
+     "to": "k-1"
+    }
+   ],
+   "lhs": "B/binom(n,j)",
+   "op": "<",
+   "rhs": "k+2",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S2d",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "973",
+   "range": "n = 17",
+   "text": "L/binom(n,k-2) = 11/2 at k = 8",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      17
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "B/binom(n,k-2)",
+   "op": "==",
+   "rhs": "11/2",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.S3",
+   "lemma": "Lemma 'iiL', step 'iiL:2'",
+   "line": "973-974",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "(k-2) binom(n,k-2) >= L",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "(k-2)*binom(n,k-2)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "iiL.tailB",
+   "lemma": "Lemma 'iiL', step 'iiL:2' (estimate for n > 401, premise tested for n <= 401)",
+   "line": "977",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "L < 3 binom(n,k) <= 2^n",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "2*binom(n,k)+binom(n,k-1)"
+    }
+   ],
+   "lhs": "3*binom(n,k)",
+   "op": "<=",
+   "rhs": "2**n",
+   "exceptions": []
+  },
+  {
+   "id": "tail.binom",
+   "lemma": "Lemma 'B3', step 'B3:7' (estimate for n > 400, premise tested for n <= 401)",
+   "line": "721",
+   "range": "6 <= n <= 401, 0 <= s <= k",
+   "text": "binom(n,s) >= 2^s",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "6",
+     "to": "401"
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k"
+    }
+   ],
+   "lhs": "binom(n,s)",
+   "op": ">=",
+   "rhs": "2**s",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.lt",
+   "lemma": "Lemma 'B4T', step 'B4T:1'",
+   "line": "920-921",
+   "range": "even n, 16 <= n <= 400",
+   "text": "T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3) <= B*",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "16",
+     "to": "400",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "binom(n,k)+binom(n,k-1)+binom(n,k-3)",
+   "op": "<=",
+   "rhs": "binom(n,k)+2*binom(n,k-1)",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.lt2",
+   "lemma": "Lemma 'B4T', step 'B4T:1'",
+   "line": "920-921",
+   "range": "odd n, 17 <= n <= 401",
+   "text": "T_o = binom(n,k)+binom(n,k-2)+binom(n,k-4) <= B*odd",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "from": "17",
+     "to": "401",
+     "step": 2
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "binom(n,k)+binom(n,k-2)+binom(n,k-4)",
+   "op": "<=",
+   "rhs": "binom(n,k)+binom(n,k-1)+binom(n,k-2)",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.C1",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "927-929",
+   "range": "n in {11, 13, 15}; 0 <= s <= k-3",
+   "text": "d!/R_s >= 2   (B = T_o = binom(n,k)+binom(n,k-2)+binom(n,k-4))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.C2",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "927-929",
+   "range": "n in {11, 13, 15}; 0 <= s <= k-3",
+   "text": "P(d;r,l) >= R_s for r>=3, l>=2, r*l=d   (B = T_o = binom(n,k)+binom(n,k-2)+binom(n,k-4))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.C4",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "927-929",
+   "range": "n in {11, 13, 15}; 0 <= s <= k-3; d even",
+   "text": "(1/2) binom(d,d/2) >= R_s for even d   (B = T_o = binom(n,k)+binom(n,k-2)+binom(n,k-4))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "where": "d%2==0"
+    }
+   ],
+   "lhs": "binom(d,d//2)/2",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.C3",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "927-931",
+   "range": "n in {11, 13, 15}; 0 <= s <= k-3",
+   "text": "ceil(d/2)! >= R_s   (B = T_o = binom(n,k)+binom(n,k-2)+binom(n,k-4))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-3"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.S1",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "924",
+   "range": "n in {11, 13, 15}",
+   "text": "T_o/binom(n,k) < 2",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.S1v",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "924-925",
+   "range": "n in {11, 13, 15}",
+   "text": "T_o/binom(n,k) < 1.39, 1.47, 1.54 respectively",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "def": "c",
+     "expr": "139 if n==11 else (147 if n==13 else 154)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "c/100",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.S2",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "925-926",
+   "range": "n in {11, 13, 15}; j = k-1, k-2",
+   "text": "T_o/binom(n,k-1) < 2 and T_o/binom(n,k-2) < 4, both < 7",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "loop": "j",
+     "from": "k-2",
+     "to": "k-1"
+    },
+    {
+     "def": "c",
+     "expr": "2 if j==k-1 else 4"
+    }
+   ],
+   "lhs": "B/binom(n,j)",
+   "op": "<",
+   "rhs": "c",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.S2b",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "926",
+   "range": "n in {11, 13, 15}; j = k-1, k-2",
+   "text": "T_o/binom(n,j) < 7 = least |A|",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "loop": "j",
+     "from": "k-2",
+     "to": "k-1"
+    }
+   ],
+   "lhs": "B/binom(n,j)",
+   "op": "<",
+   "rhs": "7",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.val1",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "930-931",
+   "range": "n in {11, 13, 15}",
+   "text": "(k+1)! = 720, 5040, 40320 respectively",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "def": "v",
+     "expr": "720 if n==11 else (5040 if n==13 else 40320)"
+    }
+   ],
+   "lhs": "fact(k+1)",
+   "op": "==",
+   "rhs": "v",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.b.val2",
+   "lemma": "Lemma 'B4T'(b), step 'B4T:2'",
+   "line": "930-931",
+   "range": "n in {11, 13, 15}",
+   "text": "T_o = 638, 2509, 9893 respectively",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-2)+binom(n,k-4)"
+    },
+    {
+     "def": "v",
+     "expr": "638 if n==11 else (2509 if n==13 else 9893)"
+    }
+   ],
+   "lhs": "B",
+   "op": "==",
+   "rhs": "v",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.C1",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "938-940",
+   "range": "n in {12, 14}; 1 <= s <= k-2",
+   "text": "d!/R_s >= 2   (B = T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.C2",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "938-940",
+   "range": "n in {12, 14}; 1 <= s <= k-2",
+   "text": "P(d;r,l) >= R_s for r>=3, l>=2, r*l=d   (B = T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.C4",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "938-940",
+   "range": "n in {12, 14}; 1 <= s <= k-2; d even",
+   "text": "(1/2) binom(d,d/2) >= R_s for even d (two blocks)   (B = T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "where": "d%2==0"
+    }
+   ],
+   "lhs": "binom(d,d//2)/2",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.C3",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "938-940",
+   "range": "n in {12, 14}; 1 <= s <= k-2",
+   "text": "ceil(d/2)! >= R_s   (B = T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "loop": "s",
+     "from": "1",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.s0C1",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "940",
+   "range": "n in {12, 14}; s = 0",
+   "text": "d!/R_0 >= 2   (B = T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "s",
+     "expr": "0"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.s0C2",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "940",
+   "range": "n in {12, 14}; s = 0",
+   "text": "P(n;r,l) >= R_0 for r>=3, l>=2, r*l=n   (B = T_e = binom(n,k)+binom(n,k-1)+binom(n,k-3))",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "s",
+     "expr": "0"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.val",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "933",
+   "range": "n in {12, 14}",
+   "text": "T_e = 1936 (n=12), 7436 (n=14)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "v",
+     "expr": "1936 if n==12 else 7436"
+    }
+   ],
+   "lhs": "B",
+   "op": "==",
+   "rhs": "v",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S1",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "934-935",
+   "range": "n in {12, 14}",
+   "text": "T_e/binom(n,k) < 3, and below 2.10, 2.17 respectively",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "c",
+     "expr": "210 if n==12 else 217"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "c/100",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S1b",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "934",
+   "range": "n in {12, 14}",
+   "text": "T_e/binom(n,k) < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    }
+   ],
+   "lhs": "B/binom(n,k)",
+   "op": "<",
+   "rhs": "3",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S2",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "935-936",
+   "range": "n in {12, 14}",
+   "text": "T_e/binom(n,k+1) < 3, and below 2.45, 2.48 respectively",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "c",
+     "expr": "245 if n==12 else 248"
+    }
+   ],
+   "lhs": "B/binom(n,k+1)",
+   "op": "<",
+   "rhs": "c/100",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S2b",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "935-936",
+   "range": "n in {12, 14}",
+   "text": "T_e/binom(n,k+1) < 3",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    }
+   ],
+   "lhs": "B/binom(n,k+1)",
+   "op": "<",
+   "rhs": "3",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S3",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "936-937",
+   "range": "n in {12, 14}",
+   "text": "(k-1) binom(n,k+1) >= T_e, namely 3960 >= 1936 and 18018 >= 7436",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "v",
+     "expr": "3960 if n==12 else 18018"
+    }
+   ],
+   "lhs": "(k-1)*binom(n,k+1)",
+   "op": "==",
+   "rhs": "v",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S3b",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "936-937",
+   "range": "n in {12, 14}",
+   "text": "(k-1) binom(n,k+1) >= T_e",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    }
+   ],
+   "lhs": "(k-1)*binom(n,k+1)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S4",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "941-942",
+   "range": "n in {12, 14}",
+   "text": "T_e/((1/2) binom(n,k)) < 4.2, 4.4 respectively (so the index is at most 4)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "c",
+     "expr": "42 if n==12 else 44"
+    }
+   ],
+   "lhs": "B/(binom(n,k)/2)",
+   "op": "<",
+   "rhs": "c/10",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S4b",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "941-942",
+   "range": "n in {12, 14}",
+   "text": "T_e/((1/2) binom(n,k)) < 5",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    }
+   ],
+   "lhs": "B/(binom(n,k)/2)",
+   "op": "<",
+   "rhs": "5",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S4c",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "942",
+   "range": "n in {12, 14}",
+   "text": "k! > 4! = 24",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    }
+   ],
+   "lhs": "fact(k)",
+   "op": ">",
+   "rhs": "24",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S5",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "943-946",
+   "range": "n in {12, 14}; s = 0, primitive case",
+   "text": "(product of the primes below n) >= T_e: 2310 >= 1936 and 30030 >= 7436",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    }
+   ],
+   "lhs": "primorial(n)",
+   "op": ">=",
+   "rhs": "B",
+   "exceptions": []
+  },
+  {
+   "id": "B4T.a.S5b",
+   "lemma": "Lemma 'B4T'(a), step 'B4T:3'",
+   "line": "944-946",
+   "range": "n in {12, 14}",
+   "text": "product of primes below n: 2310 (n=12), 30030 (n=14)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      12,
+      14
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+binom(n,k-1)+binom(n,k-3)"
+    },
+    {
+     "def": "v",
+     "expr": "2310 if n==12 else 30030"
+    }
+   ],
+   "lhs": "primorial(n)",
+   "op": "==",
+   "rhs": "v",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim1",
+   "lemma": "Lemma 'prim1012', last step",
+   "line": "636-638",
+   "range": "single case",
+   "text": "2*5*7*9 = 630",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "2*5*7*9",
+   "op": "==",
+   "rhs": "630",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim2",
+   "lemma": "Lemma 'prim1012', step 'pr:5'",
+   "line": "614",
+   "range": "single case",
+   "text": "2*3*5*7*11 = 2310",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "2*3*5*7*11",
+   "op": "==",
+   "rhs": "2310",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim3",
+   "lemma": "Lemma 'prim1012', last step",
+   "line": "638",
+   "range": "single case",
+   "text": "630 > binom(10,5) = 252",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "630",
+   "op": ">",
+   "rhs": "binom(10,5)",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim3b",
+   "lemma": "Lemma 'prim1012', last step",
+   "line": "638",
+   "range": "single case",
+   "text": "binom(10,5) = 252",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "binom(10,5)",
+   "op": "==",
+   "rhs": "252",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim4",
+   "lemma": "Lemma 'prim1012', last step",
+   "line": "638",
+   "range": "single case",
+   "text": "2310 > binom(12,6) = 924",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "2310",
+   "op": ">",
+   "rhs": "binom(12,6)",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim4b",
+   "lemma": "Lemma 'prim1012', last step",
+   "line": "638",
+   "range": "single case",
+   "text": "binom(12,6) = 924",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "binom(12,6)",
+   "op": "==",
+   "rhs": "924",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim5",
+   "lemma": "Lemma 'prim1012', step 'pr:6'",
+   "line": "617",
+   "range": "single case",
+   "text": "10! = 2^8 3^4 5^2 7",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "fact(10)",
+   "op": "==",
+   "rhs": "2**8*3**4*5**2*7",
+   "exceptions": []
+  },
+  {
+   "id": "C.prim6",
+   "lemma": "Lemma 'prim1012', step 'pr:6'",
+   "line": "616-618",
+   "range": "single case",
+   "text": "3-part of 10! is 3^4, so |H| has 3-part 3^4/3 = 27",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "3**4/3",
+   "op": "==",
+   "rhs": "27",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3a",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "712",
+   "range": "single case",
+   "text": "630 > 462 = binom(11,5)",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "630",
+   "op": ">",
+   "rhs": "binom(11,5)",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3a2",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "712",
+   "range": "single case",
+   "text": "binom(11,5) = 462",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "binom(11,5)",
+   "op": "==",
+   "rhs": "462",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3b",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "713",
+   "range": "single case",
+   "text": "2310 > 1716 = binom(13,6)",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "2310",
+   "op": ">",
+   "rhs": "binom(13,6)",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3b2",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "713",
+   "range": "single case",
+   "text": "binom(13,6) = 1716",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "binom(13,6)",
+   "op": "==",
+   "rhs": "1716",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3c",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "713-714",
+   "range": "single case",
+   "text": "30030 > 6435 = binom(15,7)",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "30030",
+   "op": ">",
+   "rhs": "binom(15,7)",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3c2",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "714",
+   "range": "single case",
+   "text": "binom(15,7) = 6435",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "binom(15,7)",
+   "op": "==",
+   "rhs": "6435",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3c3",
+   "lemma": "Lemma 'B3', step 'B3:6'",
+   "line": "713-714",
+   "range": "single case",
+   "text": "2*3*5*7*11*13 = 30030",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "2*3*5*7*11*13",
+   "op": "==",
+   "rhs": "30030",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3d",
+   "lemma": "Remark after Lemma 'B3'",
+   "line": "732-734",
+   "range": "single case",
+   "text": "7! = 5040 < binom(15,7) = 6435 (Bochert alone fails at n=14, s=0)",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "fact(7)",
+   "op": "<",
+   "rhs": "binom(15,7)",
+   "exceptions": []
+  },
+  {
+   "id": "C.B3d2",
+   "lemma": "Remark after Lemma 'B3'",
+   "line": "732-733",
+   "range": "single case",
+   "text": "7! = 5040",
+   "kind": "supplementary",
+   "steps": [],
+   "lhs": "fact(7)",
+   "op": "==",
+   "rhs": "5040",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.val",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1305",
+   "range": "n = 10",
+   "text": "B* = binom(10,5)+2 binom(10,4) = 672",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    }
+   ],
+   "lhs": "B",
+   "op": "==",
+   "rhs": "672",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.C1",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1305",
+   "range": "n = 10; 0 <= s <= 3",
+   "text": "d!/R_s >= 2   (B = 672)",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact(d)/R",
+   "op": ">=",
+   "rhs": "2",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.C2",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1305",
+   "range": "n = 10; 0 <= s <= 3",
+   "text": "P(d;r,l) >= R_s for r>=3, l>=2, r*l=d   (B = 672)",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    },
+    {
+     "loop": "r",
+     "from": "3",
+     "to": "d//2",
+     "divides": "d"
+    },
+    {
+     "def": "l",
+     "expr": "d//r"
+    }
+   ],
+   "lhs": "P(d,r,l)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.C3",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1305-1307",
+   "range": "n = 10; 0 <= s <= 3",
+   "text": "ceil(d/2)! >= R_s   (B = 672); fails at s=0 (a)",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "def": "B",
+     "expr": "binom(n,k)+2*binom(n,k-1)"
+    },
+    {
+     "loop": "s",
+     "from": "0",
+     "to": "k-2"
+    },
+    {
+     "def": "d",
+     "expr": "n-s"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,s)"
+    }
+   ],
+   "lhs": "fact((d+1)//2)",
+   "op": ">=",
+   "rhs": "R",
+   "exceptions": [
+    {
+     "n": 10,
+     "s": 0
+    }
+   ]
+  },
+  {
+   "id": "B4n10.kfact",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1307-1308",
+   "range": "n = 10",
+   "text": "k! > 120 (step 'B4:5'); fails at k=5 (b)",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "fact(k)",
+   "op": ">",
+   "rhs": "120",
+   "exceptions": [
+    {
+     "n": 10
+    }
+   ]
+  },
+  {
+   "id": "B4n10.binomk2",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1322-1323",
+   "range": "n = 10; even s, 2 <= s <= k-2",
+   "text": "binom(k,s) >= 28 (step 'B4:5'); fails at s=2 (c)",
+   "kind": "computed",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    },
+    {
+     "loop": "s",
+     "from": "2",
+     "to": "k-2",
+     "step": 2
+    }
+   ],
+   "lhs": "binom(k,s)",
+   "op": ">=",
+   "rhs": "28",
+   "exceptions": [
+    {
+     "n": 10,
+     "s": 2
+    }
+   ]
+  },
+  {
+   "id": "B4n10.b1",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1307-1309",
+   "range": "n = 10",
+   "text": "other conditions of step 'B4:3' hold: k^2 >= 4k+1",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "k*k",
+   "op": ">=",
+   "rhs": "4*k+1",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.c1",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1323-1324",
+   "range": "n = 10",
+   "text": "R_2 = 672/45 < 15",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "B",
+     "expr": "672"
+    },
+    {
+     "def": "R",
+     "expr": "B/binom(n,2)"
+    }
+   ],
+   "lhs": "R",
+   "op": "<",
+   "rhs": "15",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.c2",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1324",
+   "range": "n = 10",
+   "text": "15 < 35 = (1/2) binom(8,4)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    }
+   ],
+   "lhs": "15",
+   "op": "<",
+   "rhs": "binom(8,4)/2",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.c3",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1324",
+   "range": "n = 10",
+   "text": "(1/2) binom(8,4) = 35",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    }
+   ],
+   "lhs": "binom(8,4)/2",
+   "op": "==",
+   "rhs": "35",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.c4",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1305, 1308-1309",
+   "range": "n = 10",
+   "text": "[W_Y:H] < B*/((1/2) binom(10,5)) < 6",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    },
+    {
+     "def": "k",
+     "expr": "n//2"
+    }
+   ],
+   "lhs": "672/(binom(n,k)/2)",
+   "op": "<",
+   "rhs": "6",
+   "exceptions": []
+  },
+  {
+   "id": "B4n10.c5",
+   "lemma": "Lemma 'B4' run at n=10, k=5, B*=672 (used in the proof of Proposition 'G410', step 'G10:5')",
+   "line": "1314-1316",
+   "range": "n = 10",
+   "text": "(5!)^2/5 = 2880 (the order of K when [P:K] = 5)",
+   "kind": "supplementary",
+   "steps": [
+    {
+     "loop": "n",
+     "values": [
+      10
+     ]
+    }
+   ],
+   "lhs": "fact(5)*fact(5)/5",
+   "op": "==",
+   "rhs": "2880",
+   "exceptions": []
+  }
+ ]
+}

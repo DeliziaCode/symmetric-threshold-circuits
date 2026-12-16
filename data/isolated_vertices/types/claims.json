@@ -1,0 +1,166 @@
+{
+ "format": "claims about the lists of 2-closed subgroups (types) of S_n of small index, as stated in the accompanying note; null means the note states no such number",
+ "claims": [
+  {
+   "n": 6,
+   "bound": 41,
+   "indices": [
+    1,
+    6,
+    10,
+    15,
+    15,
+    20,
+    30
+   ],
+   "classes": 7,
+   "source": "Appendix on small cases, paragraph n = 6: the types of S_6 of index at most 41 are exactly seven"
+  },
+  {
+   "n": 7,
+   "bound": 99,
+   "indices": null,
+   "classes": null,
+   "mentioned": [
+    7,
+    21,
+    35
+   ],
+   "source": "paragraph n = 7: the note names the vertex, 5|2 and 4|3 types (indices 7, 21, 35) but gives no complete list",
+   "reference_indices": [
+    1,
+    7,
+    21,
+    35,
+    42,
+    70
+   ]
+  },
+  {
+   "n": 8,
+   "bound": 218,
+   "indices": [
+    1,
+    8,
+    28,
+    35,
+    56,
+    56,
+    70,
+    105,
+    168,
+    210
+   ],
+   "classes": 10,
+   "source": "paragraph n = 8: the types of index at most 218 are the nine listed, besides the edge count (index 1)"
+  },
+  {
+   "n": 9,
+   "bound": 400,
+   "indices": [
+    1,
+    9,
+    36,
+    72,
+    84,
+    126,
+    252,
+    280,
+    315,
+    378
+   ],
+   "classes": 10,
+   "extra_bound": 504,
+   "extra_indices": [
+    504,
+    504
+   ],
+   "mentioned": [
+    504
+   ],
+   "source": "paragraph n = 9: indices 9, 36, 72, 84, 126, 252, 280, 315, 378 (and index 1); the type of three labeled vertices has index 504 (the data hold a second class of index 504, the type 5|3|1, which the note does not use)"
+  },
+  {
+   "n": 11,
+   "bound": 1847,
+   "indices": [
+    1,
+    11,
+    55,
+    110,
+    165,
+    330,
+    462,
+    495,
+    990,
+    990,
+    1320,
+    1386
+   ],
+   "classes": 12,
+   "no_index_in": [
+    1387,
+    1847
+   ],
+   "source": "proof of the proposition for n = 11: twelve conjugacy classes of index below 1,848, none of index in [1387,1847]"
+  },
+  {
+   "n": 13,
+   "bound": 4718,
+   "indices": null,
+   "classes": null,
+   "lemma_odd": true,
+   "mentioned": [
+    1716
+   ],
+   "source": "step for n = 13 and 15 of the lemma on odd n: index below L = 4,719; every type other than Sym(Y) x Sym(V-Y) has an orbit O, |O| >= 8, inducing Sym(O)",
+   "reference_indices": [
+    1,
+    13,
+    78,
+    156,
+    286,
+    715,
+    858,
+    1287,
+    1716,
+    1716,
+    2145,
+    2860,
+    4290,
+    4290
+   ]
+  },
+  {
+   "n": 15,
+   "bound": 17874,
+   "indices": null,
+   "classes": null,
+   "lemma_odd": true,
+   "mentioned": [
+    6435
+   ],
+   "source": "same step with L = 17,875 and |O| >= 9",
+   "reference_indices": [
+    1,
+    15,
+    105,
+    210,
+    455,
+    1365,
+    1365,
+    2730,
+    3003,
+    4095,
+    5005,
+    5460,
+    6435,
+    8190,
+    8190,
+    15015,
+    16380,
+    16380
+   ]
+  }
+ ]
+}

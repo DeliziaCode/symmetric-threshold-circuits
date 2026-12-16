@@ -1,0 +1,43 @@
+{
+ "format": "iso8-fool-1",
+ "classes": 12346,
+ "odd_classes": 913,
+ "survivors": 808,
+ "nodes": 84420,
+ "fooling_points": 83208,
+ "files": [
+  "stage4_0.jsonl.gz"
+ ],
+ "stage1_slice_alive": [
+  3720,
+  315,
+  110,
+  60,
+  120,
+  297,
+  3178
+ ],
+ "stage1_candidates": 323500,
+ "stage1_classes": 80875,
+ "stage1_classes_fooled": 74533,
+ "stage1_alive_classes": 6342,
+ "stage1_alive_pairs": 25368,
+ "signatures": [
+  1191850,
+  207764,
+  1768,
+  2256966
+ ],
+ "stage1_pool_points": 4491,
+ "stage2_vsigs": 884,
+ "stage2_nodes": 1397398,
+ "stage2_pruned": 883404,
+ "stage2_leaf_points": 14796,
+ "stage2_alive": 4330,
+ "stage2_leaf_lps": 19126,
+ "stage3_dead": 4170,
+ "stage3_candidates": 76724,
+ "stage3_points": 75916,
+ "stage3_samples": 62524,
+ "stage3_survivors": 808
+}
